@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { BRAND_CONFIG } from "@/config/brand";
 
 export function HeroOrb3D() {
   const prefersReducedMotion = useReducedMotion();
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [tilt, setTilt] = useState({ x: 8, y: -10 });
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -13,9 +15,9 @@ export function HeroOrb3D() {
     if (!finePointer) return;
 
     const handleMove = (e: MouseEvent) => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 14;
-      const ny = (e.clientY / window.innerHeight - 0.5) * -14;
-      setTilt({ x: ny, y: nx });
+      const nx = (e.clientX / window.innerWidth - 0.5) * 18;
+      const ny = (e.clientY / window.innerHeight - 0.5) * -16;
+      setTilt({ x: 6 + ny, y: -8 + nx });
     };
 
     window.addEventListener("mousemove", handleMove, { passive: true });
@@ -25,72 +27,59 @@ export function HeroOrb3D() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto flex h-[260px] w-[260px] max-w-full sm:h-[380px] sm:w-[380px] lg:h-[460px] lg:w-[460px] items-center justify-center [perspective:1200px]"
+      className="relative mx-auto flex h-[300px] w-[300px] max-w-full sm:h-[400px] sm:w-[400px] lg:h-[460px] lg:w-[460px] items-center justify-center [perspective:1400px]"
     >
-      {/* Ambient gradient halo */}
+      {/* Ambient gradient aura */}
       <div
-        className="absolute inset-6 rounded-full opacity-35 blur-3xl"
+        className="absolute inset-8 rounded-full opacity-35 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle at 35% 35%, #FF5A00 0%, #FF2E7E 45%, #7500FF 85%, transparent 100%)",
+            "radial-gradient(circle at 30% 30%, #FF5A00 0%, #FF2E7E 48%, #7500FF 85%, transparent 100%)",
         }}
       />
 
-      {/* 3D Interactive Container */}
+      {/* 3D Interactive Architecture Stack */}
       <motion.div
         animate={{
           rotateX: tilt.x,
           rotateY: tilt.y,
         }}
-        transition={{ type: "spring", stiffness: 65, damping: 18 }}
+        transition={{ type: "spring", stiffness: 60, damping: 18 }}
         className="relative flex h-full w-full items-center justify-center [transform-style:preserve-3d]"
       >
-        {/* Outer Orbital Ring */}
-        <motion.div
-          animate={prefersReducedMotion ? undefined : { rotateZ: 360 }}
-          transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
-          className="absolute h-[86%] w-[86%] rounded-full border border-white/10"
-          style={{ transform: "rotateX(64deg) rotateY(16deg)" }}
+        {/* Layer 1: Base Infrastructure Plane */}
+        <div
+          className="absolute h-52 w-60 sm:h-64 sm:w-76 rounded-3xl border border-white/10 bg-[#0B0F19]/95 shadow-[0_30px_80px_rgba(0,0,0,0.85)]"
+          style={{
+            transform: "rotateX(52deg) rotateZ(-28deg) translateZ(-36px)",
+          }}
         >
-          <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-[#FF5A00] shadow-[0_0_16px_#FF5A00]" />
-        </motion.div>
+          <div className="h-full w-full rounded-3xl editorial-grid opacity-70" />
+        </div>
 
-        {/* Secondary Orbital Ring */}
-        <motion.div
-          animate={prefersReducedMotion ? undefined : { rotateZ: -360 }}
-          transition={{ duration: 26, repeat: Infinity, ease: "linear" }}
-          className="absolute h-[72%] w-[72%] rounded-full border border-[#7500FF]/35"
-          style={{ transform: "rotateX(-58deg) rotateY(24deg)" }}
-        >
-          <span className="absolute -bottom-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#7500FF] shadow-[0_0_16px_#7500FF]" />
-        </motion.div>
-
-        {/* Floating Geometric Core Inspired by iDevX X-Axis */}
+        {/* Layer 2: Network & AI Telemetry Mesh Plane */}
         <motion.div
           animate={
-            prefersReducedMotion
-              ? undefined
-              : { y: [-8, 8, -8], rotateZ: [0, 2, 0, -2, 0] }
+            prefersReducedMotion ? undefined : { y: [-3, 3, -3] }
           }
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="relative flex h-44 w-44 sm:h-52 sm:w-52 items-center justify-center rounded-3xl border border-white/12 bg-[#101522]/90 shadow-[0_24px_80px_rgba(0,0,0,0.75)] [transform:translateZ(40px)]"
+          transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute h-52 w-60 sm:h-64 sm:w-76 rounded-3xl border border-[#7500FF]/35 bg-[#101522]/90 shadow-[0_24px_60px_rgba(117,0,255,0.18)]"
+          style={{
+            transform: "rotateX(52deg) rotateZ(-28deg) translateZ(14px)",
+          }}
         >
-          {/* Inner corner accents */}
-          <div className="absolute inset-[1px] rounded-[23px] bg-gradient-to-br from-[#FF5A00]/12 via-transparent to-[#7500FF]/18" />
-
-          {/* Precision X Geometry */}
           <svg
-            viewBox="0 0 120 120"
-            className="relative z-10 h-28 w-28 sm:h-32 sm:w-32"
+            viewBox="0 0 280 220"
+            className="h-full w-full rounded-3xl p-4"
             fill="none"
           >
             <defs>
               <linearGradient
-                id="heroPrismGrad"
-                x1="16"
-                y1="16"
-                x2="104"
-                y2="104"
+                id="meshGrad"
+                x1="0"
+                y1="0"
+                x2="280"
+                y2="220"
                 gradientUnits="userSpaceOnUse"
               >
                 <stop offset="0%" stopColor="#FF5A00" />
@@ -98,46 +87,101 @@ export function HeroOrb3D() {
                 <stop offset="100%" stopColor="#7500FF" />
               </linearGradient>
             </defs>
-            <rect
-              x="14"
-              y="14"
-              width="92"
-              height="92"
-              rx="20"
-              stroke="rgba(255,255,255,0.12)"
-              strokeWidth="1.5"
-            />
+            {/* Connected node topology representing L2-Unmasker & ShieldAI */}
             <path
-              d="M34 34L86 86M86 34L34 86"
-              stroke="url(#heroPrismGrad)"
-              strokeWidth="8"
+              d="M42 160 L108 92 L176 128 L236 58"
+              stroke="url(#meshGrad)"
+              strokeWidth="2.5"
               strokeLinecap="round"
             />
-            <circle cx="60" cy="60" r="7" fill="#FFFFFF" />
+            <path
+              d="M42 68 L108 92 L144 176 L236 154"
+              stroke="rgba(255,255,255,0.18)"
+              strokeWidth="1.5"
+              strokeDasharray="4 4"
+            />
+            <circle cx="42" cy="160" r="5" fill="#FF5A00" />
+            <circle cx="108" cy="92" r="6" fill="#FF2E7E" />
+            <circle cx="176" cy="128" r="5" fill="#7500FF" />
+            <circle cx="236" cy="58" r="6" fill="#FFFFFF" />
+            <circle cx="42" cy="68" r="4" fill="#A1A8B8" />
+            <circle cx="144" cy="176" r="4" fill="#FF5A00" />
+            <circle cx="236" cy="154" r="4" fill="#7500FF" />
           </svg>
         </motion.div>
 
-        {/* Floating Accent Nodes */}
+        {/* Layer 3: Top Elevated Brand Core */}
         <motion.div
           animate={
-            prefersReducedMotion ? undefined : { y: [6, -10, 6] }
+            prefersReducedMotion
+              ? undefined
+              : { y: [-6, 6, -6] }
           }
-          transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-10 right-8 sm:right-12 rounded-xl border border-white/10 bg-[#101522] px-3 py-1.5 font-mono text-[11px] text-[#A1A8B8] shadow-lg [transform:translateZ(75px)]"
+          transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+          className="relative flex flex-col items-center justify-center rounded-3xl border border-white/15 bg-[#101522]/95 p-5 sm:p-6 shadow-[0_30px_70px_rgba(0,0,0,0.8)]"
+          style={{ transform: "translateZ(68px)" }}
         >
-          <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#FF5A00]" />
-          SYS.ARCH
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#FF5A00]/12 via-transparent to-[#7500FF]/16 pointer-events-none"
+          />
+          <div className="relative z-10 rounded-2xl bg-white p-2.5 shadow-md">
+            <Image
+              src={BRAND_CONFIG.logoSrc}
+              alt={BRAND_CONFIG.logoAlt}
+              width={72}
+              height={72}
+              unoptimized
+              className="h-14 w-14 sm:h-16 sm:w-16 object-contain"
+            />
+          </div>
+          <div className="relative z-10 mt-3 flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A1A8B8]">
+              Build · Secure · Scale
+            </span>
+          </div>
+        </motion.div>
+
+        {/* Orbiting Project & Discipline Nodes */}
+        <motion.div
+          animate={prefersReducedMotion ? undefined : { y: [5, -7, 5] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-6 right-2 sm:top-10 sm:right-6 rounded-xl border border-[#FF5A00]/35 bg-[#101522]/95 px-3 py-1.5 shadow-lg"
+          style={{ transform: "translateZ(95px)" }}
+        >
+          <p className="font-mono text-[10px] uppercase tracking-wider text-[#FF5A00]">
+            Full-Stack
+          </p>
+          <p className="text-[11px] font-medium text-white">
+            PrintXpress · eVote
+          </p>
         </motion.div>
 
         <motion.div
-          animate={
-            prefersReducedMotion ? undefined : { y: [-8, 8, -8] }
-          }
-          transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-12 left-6 sm:left-10 rounded-xl border border-white/10 bg-[#101522] px-3 py-1.5 font-mono text-[11px] text-[#A1A8B8] shadow-lg [transform:translateZ(65px)]"
+          animate={prefersReducedMotion ? undefined : { y: [-6, 6, -6] }}
+          transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute bottom-8 left-1 sm:bottom-12 sm:left-4 rounded-xl border border-[#7500FF]/40 bg-[#101522]/95 px-3 py-1.5 shadow-lg"
+          style={{ transform: "translateZ(90px)" }}
         >
-          <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#7500FF]" />
-          SEC.CORE
+          <p className="font-mono text-[10px] uppercase tracking-wider text-[#C084FC]">
+            Cybersecurity
+          </p>
+          <p className="text-[11px] font-medium text-white">L2-Unmasker</p>
+        </motion.div>
+
+        <motion.div
+          animate={prefersReducedMotion ? undefined : { y: [4, -5, 4] }}
+          transition={{ duration: 6.4, repeat: Infinity, ease: "easeInOut" }}
+          className="hidden sm:block absolute bottom-10 right-2 sm:right-6 rounded-xl border border-[#FF2E7E]/35 bg-[#101522]/95 px-3 py-1.5 shadow-lg"
+          style={{ transform: "translateZ(82px)" }}
+        >
+          <p className="font-mono text-[10px] uppercase tracking-wider text-[#FF2E7E]">
+            Applied AI
+          </p>
+          <p className="text-[11px] font-medium text-white">
+            ShieldAI · House 3D
+          </p>
         </motion.div>
       </motion.div>
     </div>
