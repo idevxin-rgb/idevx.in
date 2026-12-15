@@ -173,7 +173,10 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#101522] p-5">
+              <a
+                href={`tel:${BRAND_CONFIG.phone.replace(/\s+/g, "")}`}
+                className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-[#101522] p-5 hover:border-[#7500FF]/50 transition-colors"
+              >
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#080808] border border-white/10 text-[#7500FF]">
                   <Phone className="h-5 w-5" />
                 </div>
@@ -181,11 +184,11 @@ export function ContactSection() {
                   <p className="font-mono text-[11px] uppercase tracking-wider text-[#6E7689]">
                     Phone
                   </p>
-                  <p className="text-sm sm:text-base font-medium text-[#A1A8B8]">
+                  <p className="text-sm sm:text-base font-medium text-white group-hover:text-[#FF5A00] transition-colors">
                     {BRAND_CONFIG.phone}
                   </p>
                 </div>
-              </div>
+              </a>
             </div>
           </motion.div>
 

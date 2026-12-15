@@ -79,6 +79,14 @@ export function Footer() {
                   {BRAND_CONFIG.email}
                 </a>
               </li>
+              <li>
+                <a
+                  href={`tel:${BRAND_CONFIG.phone.replace(/\s+/g, "")}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {BRAND_CONFIG.phone}
+                </a>
+              </li>
               <li>{BRAND_CONFIG.website}</li>
               {BRAND_CONFIG.socialLinks.length > 0 && (
                 <li className="pt-2 flex flex-wrap gap-3">
