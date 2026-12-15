@@ -10,7 +10,7 @@ export const BRAND_CONFIG = {
   website: "idevx.in",
   websiteUrl: "https://idevx.in",
   // Company contact number
-  phone: "9597308730",
+  phone: "+91 9597308730",
   // Replace /brand/idevx-logo.svg with your exact uploaded iDevX logo file
   logoSrc: "/brand/idevx-logo.svg",
   logoAlt: "iDevX — Build. Innovate. Transform.",
