@@ -25,7 +25,7 @@ export function HeroOrb3D() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto flex h-[320px] w-[320px] sm:h-[400px] sm:w-[400px] lg:h-[460px] lg:w-[460px] items-center justify-center [perspective:1200px]"
+      className="relative mx-auto flex h-[260px] w-[260px] max-w-full sm:h-[380px] sm:w-[380px] lg:h-[460px] lg:w-[460px] items-center justify-center [perspective:1200px]"
     >
       {/* Ambient gradient halo */}
       <div

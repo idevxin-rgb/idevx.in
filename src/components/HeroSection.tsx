@@ -88,7 +88,7 @@ export function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.34 }}
-              className="grid grid-cols-3 gap-4 pt-6 border-t border-white/8 max-w-xl"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/8 max-w-xl"
             >
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider text-[#6E7689]">

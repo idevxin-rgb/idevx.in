@@ -222,7 +222,7 @@ export function ContactSection() {
                   , or copy the brief to your clipboard.
                 </p>
 
-                <pre className="overflow-x-auto rounded-2xl border border-white/10 bg-[#080808] p-4 font-mono text-xs text-[#A1A8B8] whitespace-pre-wrap">
+                <pre className="overflow-x-auto rounded-2xl border border-white/10 bg-[#080808] p-4 font-mono text-xs text-[#A1A8B8] whitespace-pre-wrap break-words">
                   {buildInquiryText()}
                 </pre>
 
