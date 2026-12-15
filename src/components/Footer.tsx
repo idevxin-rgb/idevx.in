@@ -101,8 +101,7 @@ export function Footer() {
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E7689]">
           <p>
-            &copy; {new Date().getFullYear()} {BRAND_CONFIG.name}. All rights
-            reserved.
+            &copy; 2026 {BRAND_CONFIG.name}. All rights reserved.
           </p>
           <p className="font-mono">{BRAND_CONFIG.tagline}</p>
         </div>
