@@ -1,0 +1,15 @@
+<svg width="160" height="40" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="iDevX Logo">
+  <defs>
+    <linearGradient id="idevxGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5A00" />
+      <stop offset="52%" stop-color="#FF2E7E" />
+      <stop offset="100%" stop-color="#7500FF" />
+    </linearGradient>
+  </defs>
+  <!-- Placeholder geometric mark: replace this file with the original iDevX logo asset -->
+  <rect x="2" y="4" width="32" height="32" rx="8" fill="#101522" stroke="url(#idevxGrad)" stroke-width="1.5" />
+  <path d="M12 13L24 27M24 13L12 27" stroke="url(#idevxGrad)" stroke-width="2.75" stroke-linecap="round" />
+  <circle cx="18" cy="20" r="2.2" fill="#FFFFFF" />
+  <text x="44" y="26.5" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.03em">iDev</text>
+  <text x="89" y="26.5" fill="url(#idevxGrad)" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="800" letter-spacing="-0.03em">X</text>
+</svg>
