@@ -87,7 +87,7 @@ export function HeroOrb3D() {
                 <stop offset="100%" stopColor="#7500FF" />
               </linearGradient>
             </defs>
-            {/* Connected node topology representing L2-Unmasker & ShieldAI */}
+            {/* Connected node topology representing Full-Stack & AI systems */}
             <path
               d="M42 160 L108 92 L176 128 L236 58"
               stroke="url(#meshGrad)"
@@ -165,9 +165,9 @@ export function HeroOrb3D() {
           style={{ transform: "translateZ(90px)" }}
         >
           <p className="font-mono text-[10px] uppercase tracking-wider text-[#C084FC]">
-            Cybersecurity
+            Web Platforms
           </p>
-          <p className="text-[11px] font-medium text-white">L2-Unmasker</p>
+          <p className="text-[11px] font-medium text-white">LUMIÈRE · Bazaar</p>
         </motion.div>
 
         <motion.div
@@ -180,7 +180,7 @@ export function HeroOrb3D() {
             Applied AI
           </p>
           <p className="text-[11px] font-medium text-white">
-            ShieldAI · House 3D
+            AI House Design
           </p>
         </motion.div>
       </motion.div>

@@ -37,7 +37,6 @@ const INITIAL_FORM: FormState = {
 
 const SERVICE_OPTIONS = [
   "Full-Stack Development",
-  "Cybersecurity Solutions",
   "AI & Digital Solutions",
   "End-to-End Product Engineering",
 ];

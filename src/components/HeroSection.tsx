@@ -56,7 +56,7 @@ export function HeroSection() {
               transition={{ duration: 0.6, delay: 0.16 }}
               className="max-w-2xl text-base sm:text-lg text-[#A1A8B8] leading-relaxed"
             >
-              From intelligent web applications to advanced cybersecurity
+              From intelligent web applications to custom AI-powered digital
               solutions, iDevX transforms ambitious ideas into powerful digital
               products.
             </motion.p>
@@ -103,7 +103,7 @@ export function HeroSection() {
                   Discipline 02
                 </p>
                 <p className="mt-1 text-sm font-semibold text-white">
-                  Cybersecurity
+                  AI &amp; Automation
                 </p>
               </div>
               <div>
@@ -111,7 +111,7 @@ export function HeroSection() {
                   Discipline 03
                 </p>
                 <p className="mt-1 text-sm font-semibold text-white">
-                  AI Integration
+                  Digital Product Design
                 </p>
               </div>
             </motion.div>

@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Code2,
-  ShieldCheck,
   Sparkles,
   Check,
 } from "lucide-react";
@@ -13,7 +12,7 @@ import { MagneticButton } from "@/components/MagneticButton";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore iDevX services across Full-Stack Development, Cybersecurity Engineering, and AI & Digital Solutions.",
+    "Explore iDevX services across Full-Stack Development and AI & Digital Solutions.",
 };
 
 const SERVICE_TIERS = [
@@ -41,27 +40,6 @@ const SERVICE_TIERS = [
   },
   {
     index: "02",
-    title: "Cybersecurity Engineering",
-    href: "/services/cybersecurity",
-    icon: ShieldCheck,
-    accentFrom: "#FF2E7E",
-    accentTo: "#7500FF",
-    intro:
-      "Proactive network visibility, Layer-2 discovery, and security operations interfaces designed for actionable defense.",
-    description:
-      "We engineer monitoring platforms that map IP-to-MAC bindings, govern authorized devices, surface real-time security events, and maintain immutable audit trails.",
-    features: [
-      "Network Monitoring",
-      "Network Security Assessment",
-      "Device Discovery",
-      "Security Monitoring Dashboards",
-      "Security Event Management",
-    ],
-    techStack: ["FastAPI", "Python", "IP-to-MAC Discovery", "Audit Logging", "Web Dashboards"],
-    illustrationLabel: "Security Telemetry · Discovery → Policy → Quarantine",
-  },
-  {
-    index: "03",
     title: "AI & Digital Solutions",
     href: "/services/ai-solutions",
     icon: Sparkles,
@@ -77,8 +55,8 @@ const SERVICE_TIERS = [
       "AI Integration",
       "Custom Digital Products",
     ],
-    techStack: ["Amazon Bedrock", "Python", "Machine Learning", "Socket.io", "3D Web UI"],
-    illustrationLabel: "Applied AI · Prompt / Sensor → Model Inference → Action",
+    techStack: ["Python", "Machine Learning", "3D Web UI", "Multilingual AI"],
+    illustrationLabel: "Applied AI · Prompt / Input → Model Inference → Action",
   },
 ];
 
@@ -92,13 +70,13 @@ export default function ServicesPage() {
             Services
           </p>
           <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.06] text-white">
-            Three Core Disciplines.{" "}
+            Two Core Disciplines.{" "}
             <span className="text-idevx-gradient">One Engineering Standard.</span>
           </h1>
           <p className="text-base sm:text-lg text-[#A1A8B8] leading-relaxed">
-            Every iDevX engagement combines clean software architecture,
-            security-minded engineering, and expressive user experience. Select a
-            discipline below to inspect capabilities, architecture, and related builds.
+            Every iDevX engagement combines clean software architecture and
+            expressive user experience. Select a discipline below to inspect
+            capabilities, architecture, and related builds.
           </p>
         </div>
 

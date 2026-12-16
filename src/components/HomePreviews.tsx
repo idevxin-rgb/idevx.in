@@ -6,7 +6,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Code2,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { SERVICE_CATEGORIES } from "@/data/services";
@@ -15,13 +14,11 @@ import { MagneticButton } from "./MagneticButton";
 
 const SERVICE_ROUTES: Record<string, string> = {
   "full-stack": "/services/full-stack-development",
-  cybersecurity: "/services/cybersecurity",
   "ai-digital": "/services/ai-solutions",
 };
 
 const SERVICE_ICONS = {
   "full-stack": Code2,
-  cybersecurity: ShieldCheck,
   "ai-digital": Sparkles,
 } as const;
 
@@ -29,8 +26,8 @@ export function HomePreviews() {
   const featuredProjects = [
     PROJECTS[0], // ACET eVote
     PROJECTS[1], // PrintXpress
-    PROJECTS[7], // L2-Unmasker
-    PROJECTS[5], // AI House Design
+    PROJECTS[3], // LUMIÈRE
+    PROJECTS[4], // AI House Design
   ].filter(Boolean);
 
   return (
@@ -45,7 +42,7 @@ export function HomePreviews() {
               </p>
               <h2 className="mt-3 font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">
                 Engineering Across{" "}
-                <span className="text-idevx-gradient">Three Pillars.</span>
+                <span className="text-idevx-gradient">Two Core Pillars.</span>
               </h2>
             </div>
             <Link
@@ -57,7 +54,7 @@ export function HomePreviews() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {SERVICE_CATEGORIES.map((service, idx) => {
               const Icon =
                 SERVICE_ICONS[service.id as keyof typeof SERVICE_ICONS] ??
@@ -130,7 +127,7 @@ export function HomePreviews() {
               href="/projects"
               className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#FF5A00] transition-colors"
             >
-              <span>View All 10 Projects</span>
+              <span>View All 9 Projects</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -203,9 +200,9 @@ export function HomePreviews() {
                 <span className="text-idevx-gradient">Imagination.</span>
               </h2>
               <p className="text-base text-[#A1A8B8] max-w-2xl leading-relaxed">
-                iDevX is a digital agency focused on modern web experiences,
-                intelligent AI products, and cybersecurity engineering—bridging
-                clean architecture with refined design craft.
+                iDevX is a digital agency focused on modern web experiences and
+                intelligent AI products—bridging clean architecture with
+                refined design craft.
               </p>
             </div>
             <div className="lg:col-span-4 flex lg:justify-end">

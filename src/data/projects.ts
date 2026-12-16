@@ -1,7 +1,6 @@
 export type ProjectCategory =
   | "All Projects"
   | "Full-Stack"
-  | "Cybersecurity"
   | "AI & Innovation";
 
 export type ProjectStatus = "Deployed" | "In Development" | "Concept";
@@ -31,7 +30,6 @@ export interface ProjectItem {
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
   "All Projects",
   "Full-Stack",
-  "Cybersecurity",
   "AI & Innovation",
 ];
 
@@ -127,36 +125,8 @@ export const PROJECTS: ProjectItem[] = [
       "Editable Screenshot Placeholder — ACET Camri Department Portal",
   },
   {
-    id: "stock-bridge-shieldai",
-    number: "04",
-    title: "Stock Bridge & ShieldAI",
-    tagline: "Applied AI Hackathon Systems",
-    category: "AI & Innovation",
-    status: "Concept",
-    statusDetail: "Hackathon Prototype",
-    techStack: ["Amazon Bedrock", "Python", "Machine Learning", "Socket.io"],
-    overview:
-      "Applied AI systems developed in a rapid hackathon environment, combining foundation model reasoning via Amazon Bedrock with real-time event streaming over Socket.io.",
-    problem:
-      "Decision-makers in fast-moving environments need immediate synthesis of incoming signals rather than static post-hoc reports.",
-    solution:
-      "Paired Python ML pipelines and Amazon Bedrock inference with a Socket.io real-time transport layer to surface live insights and automated alerts.",
-    architecture:
-      "Python backend orchestrating Amazon Bedrock model calls and ML scoring, pushing live events over Socket.io to an interactive web client.",
-    features: [
-      "Amazon Bedrock foundation model integration",
-      "Python machine learning inference pipeline",
-      "Low-latency Socket.io real-time event streaming",
-      "Interactive live monitoring interface",
-    ],
-    accentPrimary: "#7500FF",
-    accentSecondary: "#FF5A00",
-    screenshotPlaceholderLabel:
-      "Editable Screenshot Placeholder — Stock Bridge & ShieldAI System View",
-  },
-  {
     id: "lumiere",
-    number: "05",
+    number: "04",
     title: "LUMIÈRE",
     tagline: "Modern Fine Dining Website",
     category: "Full-Stack",
@@ -184,7 +154,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "ai-house-design",
-    number: "06",
+    number: "05",
     title: "AI House Design",
     tagline: "AI-Powered Home Design Platform",
     category: "AI & Innovation",
@@ -217,7 +187,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "bazaar",
-    number: "07",
+    number: "06",
     title: "Bazaar",
     tagline: "E-commerce Shopping Platform",
     category: "Full-Stack",
@@ -245,40 +215,40 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "l2-unmasker",
-    number: "08",
+    number: "07",
     title: "L2-Unmasker (L2U)",
-    tagline: "Cybersecurity and Network Monitoring Platform",
-    category: "Cybersecurity",
+    tagline: "Network Monitoring & Device Management Platform",
+    category: "Full-Stack",
     status: "In Development",
     statusDetail: "Active Platform Engineering",
     techStack: [
       "FastAPI",
       "Web Dashboard Architecture",
       "IP-to-MAC Discovery",
-      "Security Audit Engine",
+      "Audit Engine",
     ],
     overview:
-      "A network visibility and Layer-2 security monitoring platform providing IP-to-MAC discovery, authorized-device governance, alerting, quarantine status tracking, and audit history.",
+      "A network visibility and Layer-2 monitoring platform providing IP-to-MAC discovery, authorized-device governance, alerting, quarantine status tracking, and audit history.",
     problem:
-      "Unauthorized or spoofed devices on local networks often go undetected until lateral movement or service disruption occurs.",
+      "Unauthorized or unverified devices on local networks often go undetected without centralized visibility and audit logging.",
     solution:
-      "Built a FastAPI backend and security dashboard that continuously maps IP-to-MAC bindings, flags anomalies, tracks quarantine states, and logs full audit history.",
+      "Built a FastAPI backend and web dashboard that continuously maps IP-to-MAC bindings, flags anomalies, tracks quarantine states, and logs full audit history.",
     architecture:
       "FastAPI service layer handling network discovery telemetry, device authorization rules, alert generation, and audit persistence, paired with a real-time web dashboard.",
     features: [
       "Automated IP-to-MAC device discovery",
       "Authorized-device inventory management",
-      "Real-time security alerts and anomaly flagging",
+      "Real-time alerts and anomaly flagging",
       "Device quarantine status and immutable audit history",
     ],
     accentPrimary: "#7500FF",
     accentSecondary: "#FF2E7E",
     screenshotPlaceholderLabel:
-      "Editable Screenshot Placeholder — L2-Unmasker Security Dashboard",
+      "Editable Screenshot Placeholder — L2-Unmasker Dashboard",
   },
   {
     id: "shield-ai",
-    number: "09",
+    number: "08",
     title: "Shield AI",
     tagline: "AI-Powered Website Project",
     category: "AI & Innovation",
@@ -286,7 +256,7 @@ export const PROJECTS: ProjectItem[] = [
     statusDetail: "Developing AI Web Experience",
     techStack: ["AI Web Architecture", "Interactive UI", "Modern Frontend"],
     overview:
-      "An AI-powered web project designed to deliver intelligent user assistance and security-minded digital workflows through a clean, modern interface.",
+      "An AI-powered web project designed to deliver intelligent user assistance and smart digital workflows through a clean, modern interface.",
     problem:
       "Users navigating complex digital tools often face steep learning curves without contextual, intelligent guidance.",
     solution:
@@ -306,7 +276,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "water-reminder",
-    number: "10",
+    number: "09",
     title: "Water Reminder",
     tagline: "Smart Drinking-Water Reminder Application",
     category: "Full-Stack",

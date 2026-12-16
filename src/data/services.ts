@@ -29,25 +29,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     ],
   },
   {
-    id: "cybersecurity",
-    index: "02",
-    title: "CYBERSECURITY",
-    subtitle: "Visibility, Defense & Network Intelligence",
-    accentFrom: "#FF2E7E",
-    accentTo: "#7500FF",
-    summary:
-      "Proactive network telemetry, asset discovery, and security operations interfaces built for real-time clarity.",
-    items: [
-      "Network Monitoring",
-      "Network Security Assessment",
-      "Device Discovery",
-      "Security Monitoring Dashboards",
-      "Security Event Management",
-    ],
-  },
-  {
     id: "ai-digital",
-    index: "03",
+    index: "02",
     title: "AI & DIGITAL SOLUTIONS",
     subtitle: "Applied Intelligence & Automated Workflows",
     accentFrom: "#FF5A00",

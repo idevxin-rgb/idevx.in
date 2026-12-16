@@ -15,7 +15,7 @@ export const BRAND_CONFIG = {
   logoSrc: "/brand/idevx-logo.jpg",
   logoAlt: "iDevX — Build. Innovate. Transform.",
   description:
-    "iDevX is a digital technology agency crafting high-performance web applications, AI-powered digital products, and cybersecurity platforms.",
+    "iDevX is a digital technology agency crafting high-performance web applications and AI-powered digital products.",
   // Populate only verified social links; unconfigured links are omitted from the UI
   socialLinks: [] as SocialLink[],
 } as const;

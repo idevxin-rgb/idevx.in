@@ -16,9 +16,9 @@ const DIFFERENTIATORS = [
       "We refuse to separate clean backend architecture from expressive visual design—every interface is built to feel deliberate and fast.",
   },
   {
-    title: "Security-Minded by Default",
+    title: "Reliable Engineering by Default",
     detail:
-      "With hands-on experience in network monitoring, IP-to-MAC discovery, and OTP-verified voting systems, security is built in from day one.",
+      "With hands-on experience in OTP-verified voting systems, transactional storefronts, and real-time dashboards, reliability is built in from day one.",
   },
   {
     title: "Practical Applied AI",
@@ -29,8 +29,8 @@ const DIFFERENTIATORS = [
 
 const CAPABILITIES = [
   { icon: Layers, label: "Full-Stack Web Systems", detail: "Next.js, React, TypeScript, Supabase, PostgreSQL, APIs" },
-  { icon: Shield, label: "Cybersecurity Platforms", detail: "FastAPI, IP-to-MAC discovery, device governance, audit trails" },
-  { icon: Cpu, label: "AI & Automation", detail: "Amazon Bedrock, Python ML, Socket.io, interactive 3D & multilingual UI" },
+  { icon: Shield, label: "Network & Operations Dashboards", detail: "FastAPI, IP-to-MAC discovery, device governance, audit trails" },
+  { icon: Cpu, label: "AI & Automation", detail: "Python ML, interactive 3D planning, multilingual workflows" },
 ];
 
 export default function AboutPage() {
@@ -85,9 +85,9 @@ export default function AboutPage() {
               Our Mission
             </h2>
             <p className="text-sm text-[#A1A8B8] leading-relaxed">
-              To build modern web applications, intelligent AI tools, and
-              network security platforms that solve concrete operational
-              problems without unnecessary complexity.
+              To build modern web applications and intelligent AI tools that
+              solve concrete operational problems without unnecessary
+              complexity.
             </p>
           </div>
 

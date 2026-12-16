@@ -32,12 +32,11 @@ export const metadata: Metadata = {
     template: "%s | iDevX",
   },
   description:
-    "From intelligent web applications to advanced cybersecurity solutions, iDevX transforms ambitious ideas into powerful digital products.",
+    "From intelligent web applications to custom AI-powered solutions, iDevX transforms ambitious ideas into powerful digital products.",
   keywords: [
     "iDevX",
     "digital agency",
     "full-stack development",
-    "cybersecurity",
     "AI solutions",
     "Next.js",
     "web applications",
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "iDevX — Build. Innovate. Transform.",
     description:
-      "Premium digital agency crafting full-stack web applications, cybersecurity platforms, and AI-powered digital products.",
+      "Premium digital agency crafting full-stack web applications and AI-powered digital products.",
     url: BRAND_CONFIG.websiteUrl,
     siteName: BRAND_CONFIG.name,
     type: "website",

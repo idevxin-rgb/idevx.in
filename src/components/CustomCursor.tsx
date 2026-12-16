@@ -1,11 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export function CustomCursor() {
   const [visible, setVisible] = useState(false);
   const [hovering, setHovering] = useState(false);
-  const [pos, setPos] = useState({ x: -100, y: -100 });
+
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
+
+  const ringX = useSpring(mouseX, { stiffness: 320, damping: 28, mass: 0.4 });
+  const ringY = useSpring(mouseY, { stiffness: 320, damping: 28, mass: 0.4 });
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -16,7 +22,8 @@ export function CustomCursor() {
     if (!finePointer || reducedMotion) return;
 
     const onMove = (e: MouseEvent) => {
-      setPos({ x: e.clientX, y: e.clientY });
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
       setVisible(true);
 
       const target = e.target as HTMLElement | null;
@@ -35,7 +42,7 @@ export function CustomCursor() {
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseleave", onLeave);
     };
-  }, []);
+  }, [mouseX, mouseY]);
 
   if (!visible) return null;
 
@@ -44,26 +51,33 @@ export function CustomCursor() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[9999] hidden lg:block"
     >
-      <div
-        className="fixed top-0 left-0 rounded-full border transition-[width,height,border-color,background-color] duration-200 ease-out"
+      {/* Smooth spring-lagged outer ring */}
+      <motion.div
+        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full border transition-[width,height,border-color,background-color] duration-200"
         style={{
-          width: hovering ? 42 : 26,
-          height: hovering ? 42 : 26,
+          x: ringX,
+          y: ringY,
+          width: hovering ? 48 : 32,
+          height: hovering ? 48 : 32,
           borderColor: hovering
             ? "rgba(255, 90, 0, 0.85)"
-            : "rgba(255, 255, 255, 0.28)",
+            : "rgba(255, 255, 255, 0.3)",
           backgroundColor: hovering
             ? "rgba(255, 90, 0, 0.08)"
             : "transparent",
-          transform: `translate3d(${pos.x - (hovering ? 21 : 13)}px, ${
-            pos.y - (hovering ? 21 : 13)
-          }px, 0)`,
+          boxShadow: hovering
+            ? "0 0 24px rgba(117, 0, 255, 0.25)"
+            : "none",
         }}
       />
-      <div
-        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#FF5A00]"
+
+      {/* Precision gradient center dot */}
+      <motion.div
+        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-idevx-gradient"
         style={{
-          transform: `translate3d(${pos.x - 3}px, ${pos.y - 3}px, 0)`,
+          x: mouseX,
+          y: mouseY,
+          scale: hovering ? 0.6 : 1,
         }}
       />
     </div>

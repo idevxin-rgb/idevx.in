@@ -17,7 +17,6 @@ const SERVICE_LINKS = [
     label: "Full-Stack Development",
     href: "/services/full-stack-development",
   },
-  { label: "Cybersecurity", href: "/services/cybersecurity" },
   { label: "AI & Digital Solutions", href: "/services/ai-solutions" },
 ];
 
