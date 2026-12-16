@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Syne, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { BRAND_CONFIG } from "@/config/brand";
+import { Providers } from "@/components/Providers";
 import "./globals.css";
 
 const syne = Syne({
@@ -71,8 +72,8 @@ export default function RootLayout({
       lang="en"
       className={`${syne.variable} ${jakarta.variable} ${jetbrains.variable} dark`}
     >
-      <body className="min-h-screen bg-[#080808] text-white antialiased selection:bg-[#FF5A00]/30">
-        {children}
+      <body className="min-h-screen flex flex-col bg-[#080808] text-white antialiased selection:bg-[#FF5A00]/30">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

@@ -54,6 +54,8 @@ export function ContactSection() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [sentViaBackend, setSentViaBackend] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const validate = (): FormErrors => {
@@ -74,12 +76,26 @@ export function ContactSection() {
     return next;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
-    setSubmitted(true);
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      setSentViaBackend(res.ok);
+    } catch {
+      setSentViaBackend(false);
+    } finally {
+      setSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   const buildInquiryText = () =>
@@ -205,21 +221,37 @@ export function ContactSection() {
                 <div className="flex items-center gap-3 text-emerald-400">
                   <CheckCircle2 className="h-7 w-7 shrink-0" />
                   <h3 className="font-display text-2xl font-bold text-white">
-                    Inquiry Prepared
+                    {sentViaBackend ? "Inquiry Sent" : "Inquiry Prepared"}
                   </h3>
                 </div>
                 <p className="text-sm sm:text-base text-[#A1A8B8] leading-relaxed">
-                  Your project brief is validated and ready. Because this site
-                  currently runs without a configured backend email relay, click
-                  below to send your prepared inquiry directly via your email
-                  client to{" "}
-                  <a
-                    href={`mailto:${BRAND_CONFIG.email}`}
-                    className="text-white underline decoration-[#FF5A00]"
-                  >
-                    {BRAND_CONFIG.email}
-                  </a>
-                  , or copy the brief to your clipboard.
+                  {sentViaBackend ? (
+                    <>
+                      Thank you! Your project inquiry has been delivered to{" "}
+                      <a
+                        href={`mailto:${BRAND_CONFIG.email}`}
+                        className="text-white underline decoration-[#FF5A00]"
+                      >
+                        {BRAND_CONFIG.email}
+                      </a>
+                      .
+                    </>
+                  ) : (
+                    <>
+                      Your project brief is validated and ready. Because no
+                      automated server email relay (
+                      <code className="text-white/80">RESEND_API_KEY</code>) is
+                      currently configured, click below to send your prepared
+                      inquiry directly via your email client to{" "}
+                      <a
+                        href={`mailto:${BRAND_CONFIG.email}`}
+                        className="text-white underline decoration-[#FF5A00]"
+                      >
+                        {BRAND_CONFIG.email}
+                      </a>
+                      , or copy the brief to your clipboard.
+                    </>
+                  )}
                 </p>
 
                 <pre className="overflow-x-auto rounded-2xl border border-white/10 bg-[#080808] p-4 font-mono text-xs text-[#A1A8B8] whitespace-pre-wrap break-words">
@@ -431,7 +463,9 @@ export function ContactSection() {
                     type="submit"
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-idevx-gradient px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_28px_rgba(255,90,0,0.28)] hover:shadow-[0_10px_34px_rgba(117,0,255,0.4)] transition-shadow cursor-pointer"
                   >
-                    <span>Prepare Project Inquiry</span>
+                    <span>
+                      {submitting ? "Submitting..." : "Submit Project Inquiry"}
+                    </span>
                     <Send className="h-4 w-4" />
                   </MagneticButton>
                 </div>

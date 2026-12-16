@@ -68,7 +68,7 @@ export function HeroSection() {
               className="flex flex-wrap items-center gap-4 pt-2"
             >
               <MagneticButton
-                href="#projects"
+                href="/projects"
                 className="inline-flex items-center gap-2.5 rounded-full bg-idevx-gradient px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-[0_8px_30px_rgba(255,90,0,0.28)] hover:shadow-[0_12px_36px_rgba(117,0,255,0.4)] transition-shadow"
               >
                 <span>Explore Our Work</span>
@@ -76,7 +76,7 @@ export function HeroSection() {
               </MagneticButton>
 
               <MagneticButton
-                href="#contact"
+                href="/contact"
                 className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#101522] px-7 py-3.5 text-sm sm:text-base font-semibold text-white hover:border-[#FF5A00]/60 transition-colors"
               >
                 <span>Start a Project</span>

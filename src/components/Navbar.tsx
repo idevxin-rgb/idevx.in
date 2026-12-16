@@ -1,19 +1,23 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { MagneticButton } from "./MagneticButton";
 
 const NAV_ITEMS = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Projects", href: "/projects" },
+  { label: "About", href: "/about" },
+  { label: "Process", href: "/process" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -24,41 +28,55 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#080808]/90 backdrop-blur-md border-b border-white/8 py-3.5"
-          : "bg-transparent py-5"
+          ? "bg-[#080808]/92 backdrop-blur-md border-b border-white/8 py-3.5"
+          : "bg-[#080808]/60 backdrop-blur-sm py-4 sm:py-5"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a
-          href="#home"
+        <Link
+          href="/"
           aria-label="iDevX Home"
+          onClick={() => setMobileOpen(false)}
           className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A00] rounded-lg"
         >
           <BrandLogo />
-        </a>
+        </Link>
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-8"
+          className="hidden lg:flex items-center gap-7"
         >
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-[#A1A8B8] hover:text-white transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-idevx-gradient after:transition-all after:duration-300 hover:after:w-full"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`text-sm font-medium transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-idevx-gradient after:transition-all after:duration-300 ${
+                  active
+                    ? "text-white after:w-full"
+                    : "text-[#A1A8B8] hover:text-white after:w-0 hover:after:w-full"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <MagneticButton
-            href="#contact"
+            href="/contact"
             className="inline-flex items-center gap-2 rounded-full bg-idevx-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(255,90,0,0.22)] hover:shadow-[0_0_32px_rgba(117,0,255,0.35)] transition-shadow"
           >
             <span>Let&apos;s Talk</span>
@@ -71,7 +89,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
-          className="md:hidden inline-flex items-center justify-center rounded-lg border border-white/12 bg-[#101522] p-2.5 text-white hover:border-[#FF5A00]/60 transition-colors"
+          className="lg:hidden inline-flex items-center justify-center rounded-lg border border-white/12 bg-[#101522] p-2.5 text-white hover:border-[#FF5A00]/60 transition-colors"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -79,29 +97,37 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-white/8 bg-[#080808]/95 backdrop-blur-lg px-5 py-6">
+        <div className="lg:hidden border-t border-white/8 bg-[#080808]/98 backdrop-blur-lg px-5 py-6">
           <nav
             aria-label="Mobile Navigation"
-            className="flex flex-col space-y-4"
+            className="flex flex-col space-y-3"
           >
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="text-base font-medium text-[#A1A8B8] hover:text-white transition-colors py-1"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`text-base font-medium transition-colors py-1.5 ${
+                    active
+                      ? "text-white font-semibold"
+                      : "text-[#A1A8B8] hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <Link
+              href="/contact"
               onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-idevx-gradient px-5 py-3 text-sm font-semibold text-white"
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="h-4 w-4" />
-            </a>
+            </Link>
           </nav>
         </div>
       )}

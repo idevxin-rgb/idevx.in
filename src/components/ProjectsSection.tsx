@@ -1,30 +1,25 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Layers } from "lucide-react";
 import {
   PROJECTS,
   PROJECT_CATEGORIES,
   type ProjectCategory,
-  type ProjectItem,
   type ProjectStatus,
 } from "@/data/projects";
-import { ProjectInspectorModal } from "./ProjectInspectorModal";
 
 const STATUS_DOT: Record<ProjectStatus, string> = {
-  Deployed: "bg-emerald-400 text-emerald-300 border-emerald-500/30 bg-emerald-500/10",
-  "In Development":
-    "bg-[#FF5A00] text-[#FF8C4D] border-[#FF5A00]/35 bg-[#FF5A00]/10",
-  Concept: "bg-[#7500FF] text-[#C084FC] border-[#7500FF]/40 bg-[#7500FF]/15",
+  Deployed: "text-emerald-300 border-emerald-500/30 bg-emerald-500/10",
+  "In Development": "text-[#FF8C4D] border-[#FF5A00]/35 bg-[#FF5A00]/10",
+  Concept: "text-[#C084FC] border-[#7500FF]/40 bg-[#7500FF]/15",
 };
 
 export function ProjectsSection() {
   const [activeCategory, setActiveCategory] =
     useState<ProjectCategory>("All Projects");
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
-    null
-  );
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === "All Projects") return PROJECTS;
@@ -32,32 +27,23 @@ export function ProjectsSection() {
   }, [activeCategory]);
 
   return (
-    <section
-      id="projects"
-      className="relative py-24 sm:py-32 border-t border-white/8 bg-[#080808]"
-    >
+    <section className="pt-28 pb-24 sm:pt-36 sm:pb-32 bg-[#080808]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Editorial Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-            className="max-w-2xl"
-          >
+          <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#FF5A00]">
               Selected Projects
             </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            <h1 className="mt-3 font-display text-4xl sm:text-6xl font-bold tracking-tight text-white">
               Engineered Systems &amp;{" "}
               <span className="text-idevx-gradient">Digital Products.</span>
-            </h2>
+            </h1>
             <p className="mt-4 text-base text-[#A1A8B8]">
-              Filter by discipline and inspect any build to explore its
-              architecture, problem-solving approach, and technology stack.
+              Filter by discipline and open any build to inspect its full
+              architecture, problem statement, solution, and technology stack.
             </p>
-          </motion.div>
+          </div>
 
           {/* Category Filter Tabs */}
           <div
@@ -88,10 +74,7 @@ export function ProjectsSection() {
         </div>
 
         {/* Numbered Dark Editorial Project Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
-        >
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
               <motion.article
@@ -103,8 +86,8 @@ export function ProjectsSection() {
                 transition={{ duration: 0.35 }}
                 className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#101522] p-6 sm:p-8 transition-colors hover:border-white/22"
               >
-                {/* Visual Preview Strip / Editable Placeholder */}
                 <div>
+                  {/* Visual Preview / Screenshot Frame */}
                   <div className="relative mb-6 h-44 overflow-hidden rounded-2xl border border-white/8 bg-[#080808] p-5 flex flex-col justify-between editorial-grid">
                     <div
                       aria-hidden="true"
@@ -149,9 +132,9 @@ export function ProjectsSection() {
 
                   {/* Card Body */}
                   <div className="space-y-2.5">
-                    <h3 className="font-display text-2xl font-bold text-white group-hover:text-[#FF5A00] transition-colors">
+                    <h2 className="font-display text-2xl font-bold text-white group-hover:text-[#FF5A00] transition-colors">
                       {project.title}
-                    </h3>
+                    </h2>
                     <p className="text-sm font-medium text-white/80">
                       {project.tagline}
                     </p>
@@ -173,31 +156,24 @@ export function ProjectsSection() {
                   </div>
                 </div>
 
-                {/* Card Footer Action */}
-                <div className="mt-7 pt-5 border-t border-white/8 flex items-center justify-between">
+                {/* Card Footer Action -> Dynamic Route */}
+                <div className="mt-7 pt-5 border-t border-white/8 flex items-center justify-between gap-3">
                   <span className="font-mono text-xs text-[#6E7689]">
                     {project.features.length} Core Capabilities
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#080808] px-4 py-2 text-xs sm:text-sm font-semibold text-white group-hover:border-[#FF5A00]/60 group-hover:bg-idevx-gradient transition-all"
+                  <Link
+                    href={`/projects/${project.id}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#080808] px-4 py-2 text-xs sm:text-sm font-semibold text-white group-hover:border-transparent group-hover:bg-idevx-gradient transition-all"
                   >
-                    <span>Inspect</span>
+                    <span>Inspect Project</span>
                     <ArrowUpRight className="h-4 w-4" />
-                  </button>
+                  </Link>
                 </div>
               </motion.article>
             ))}
           </AnimatePresence>
         </motion.div>
       </div>
-
-      {/* Full-Screen Project Inspector */}
-      <ProjectInspectorModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </section>
   );
 }

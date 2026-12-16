@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
+import Link from "next/link";
 
 interface MagneticButtonProps {
   children: React.ReactNode;
@@ -60,9 +61,15 @@ export function MagneticButton({
       className="inline-block"
     >
       {href ? (
-        <a href={href} aria-label={ariaLabel} className={className}>
-          {children}
-        </a>
+        href.startsWith("/") ? (
+          <Link href={href} aria-label={ariaLabel} className={className}>
+            {children}
+          </Link>
+        ) : (
+          <a href={href} aria-label={ariaLabel} className={className}>
+            {children}
+          </a>
+        )
       ) : (
         <button
           type={type}
