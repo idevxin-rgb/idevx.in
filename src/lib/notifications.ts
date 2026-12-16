@@ -153,13 +153,56 @@ export async function sendOwnerEmailNotification(
 export async function sendOwnerWhatsAppNotification(
   data: EnquiryDetails
 ): Promise<NotificationResult> {
+  // Optional Group Relay Webhook (e.g., Whapi.Cloud / UltraMsg / n8n bridge)
+  // because Meta's official WhatsApp Cloud API only supports 1-on-1 numbers, not groups.
+  const groupWebhookUrl = process.env.WHATSAPP_GROUP_WEBHOOK_URL?.trim();
+  const groupId = process.env.WHATSAPP_GROUP_ID?.trim();
+  if (groupWebhookUrl) {
+    try {
+      const res = await fetch(groupWebhookUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(process.env.WHATSAPP_GROUP_WEBHOOK_TOKEN
+            ? {
+                Authorization: `Bearer ${process.env.WHATSAPP_GROUP_WEBHOOK_TOKEN}`,
+              }
+            : {}),
+        },
+        body: JSON.stringify({
+          groupId: groupId || undefined,
+          groupInviteUrl: "https://chat.whatsapp.com/EJ9OkW2ihXN9UCvn3F97Cn",
+          message: buildOwnerWhatsAppText(data),
+          enquiry: data,
+        }),
+      });
+      if (res.ok) {
+        return { status: "sent" };
+      }
+      return {
+        status: "failed",
+        detail: `WhatsApp group webhook returned HTTP ${res.status}.`,
+      };
+    } catch {
+      return {
+        status: "failed",
+        detail: "Network error while contacting WhatsApp group webhook.",
+      };
+    }
+  }
+
   const token = process.env.WHATSAPP_ACCESS_TOKEN;
   const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
-  const ownerNumber = (
-    process.env.WHATSAPP_OWNER_NUMBER || "919597308730"
-  ).replace(/[^\d]/g, "");
+  const ownerNumbersRaw =
+    process.env.WHATSAPP_OWNER_NUMBERS ||
+    process.env.WHATSAPP_OWNER_NUMBER ||
+    "919597308730";
+  const ownerNumbers = ownerNumbersRaw
+    .split(",")
+    .map((n) => n.replace(/[^\d]/g, ""))
+    .filter(Boolean);
 
-  if (!token || !phoneNumberId || !ownerNumber) {
+  if (!token || !phoneNumberId || ownerNumbers.length === 0) {
     return {
       status: "not_configured",
       detail:
@@ -170,59 +213,65 @@ export async function sendOwnerWhatsAppNotification(
   const templateName = process.env.WHATSAPP_TEMPLATE_NAME?.trim();
   const templateLang = process.env.WHATSAPP_TEMPLATE_LANG?.trim() || "en";
 
-  const payload = templateName
-    ? {
-        messaging_product: "whatsapp",
-        to: ownerNumber,
-        type: "template",
-        template: {
-          name: templateName,
-          language: { code: templateLang },
-          components: [
-            {
-              type: "body",
-              parameters: [
-                { type: "text", text: data.name },
-                { type: "text", text: data.email },
-                { type: "text", text: data.phone || "Not provided" },
-                { type: "text", text: data.service },
-                { type: "text", text: data.budget },
-                { type: "text", text: data.description.slice(0, 900) },
-                { type: "text", text: data.preferredContact },
-                { type: "text", text: data.enquiryId },
-              ],
-            },
-          ],
-        },
-      }
-    : {
-        messaging_product: "whatsapp",
-        recipient_type: "individual",
-        to: ownerNumber,
-        type: "text",
-        text: {
-          preview_url: false,
-          body: buildOwnerWhatsAppText(data),
-        },
-      };
-
   try {
-    const res = await fetch(
-      `https://graph.facebook.com/v21.0/${encodeURIComponent(phoneNumberId)}/messages`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      }
+    const results = await Promise.all(
+      ownerNumbers.map(async (ownerNumber) => {
+        const payload = templateName
+          ? {
+              messaging_product: "whatsapp",
+              to: ownerNumber,
+              type: "template",
+              template: {
+                name: templateName,
+                language: { code: templateLang },
+                components: [
+                  {
+                    type: "body",
+                    parameters: [
+                      { type: "text", text: data.name },
+                      { type: "text", text: data.email },
+                      { type: "text", text: data.phone || "Not provided" },
+                      { type: "text", text: data.service },
+                      { type: "text", text: data.budget },
+                      { type: "text", text: data.description.slice(0, 900) },
+                      { type: "text", text: data.preferredContact },
+                      { type: "text", text: data.enquiryId },
+                    ],
+                  },
+                ],
+              },
+            }
+          : {
+              messaging_product: "whatsapp",
+              recipient_type: "individual",
+              to: ownerNumber,
+              type: "text",
+              text: {
+                preview_url: false,
+                body: buildOwnerWhatsAppText(data),
+              },
+            };
+
+        const res = await fetch(
+          `https://graph.facebook.com/v21.0/${encodeURIComponent(phoneNumberId)}/messages`,
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+          }
+        );
+        return res.ok ? null : `HTTP ${res.status}`;
+      })
     );
 
-    if (!res.ok) {
+    const failures = results.filter(Boolean);
+    if (failures.length === ownerNumbers.length) {
       return {
         status: "failed",
-        detail: `WhatsApp Cloud API returned HTTP ${res.status}.`,
+        detail: `WhatsApp Cloud API returned ${failures[0]}.`,
       };
     }
 
