@@ -18,6 +18,7 @@ import { MagneticButton } from "./MagneticButton";
 interface FormState {
   name: string;
   email: string;
+  countryCode: string;
   phone: string;
   service: string;
   budget: string;
@@ -29,11 +30,26 @@ type FormErrors = Partial<Record<keyof FormState, string>>;
 const INITIAL_FORM: FormState = {
   name: "",
   email: "",
+  countryCode: "+91",
   phone: "",
   service: "Full-Stack Development",
   budget: "To Be Discussed",
   description: "",
 };
+
+const COUNTRY_CODES = [
+  { label: "IN (+91)", value: "+91" },
+  { label: "US (+1)", value: "+1" },
+  { label: "UK (+44)", value: "+44" },
+  { label: "AE (+971)", value: "+971" },
+  { label: "SG (+65)", value: "+65" },
+  { label: "AU (+61)", value: "+61" },
+  { label: "CA (+1)", value: "+1 CA" },
+  { label: "DE (+49)", value: "+49" },
+  { label: "FR (+33)", value: "+33" },
+  { label: "JP (+81)", value: "+81" },
+  { label: "Other", value: "" },
+];
 
 const SERVICE_OPTIONS = [
   "Full-Stack Development",
@@ -81,12 +97,16 @@ export function ContactSection() {
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
+    const formattedPhone = form.phone.trim()
+      ? `${form.countryCode.replace(" CA", "")} ${form.phone.trim()}`.trim()
+      : "";
+
     setSubmitting(true);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, phone: formattedPhone }),
       });
       setSentViaBackend(res.ok);
     } catch {
@@ -102,7 +122,11 @@ export function ContactSection() {
       `Project Inquiry — ${BRAND_CONFIG.name}`,
       `Name: ${form.name.trim()}`,
       `Email: ${form.email.trim()}`,
-      `Phone: ${form.phone.trim() || "Not provided"}`,
+      `Phone: ${
+        form.phone.trim()
+          ? `${form.countryCode.replace(" CA", "")} ${form.phone.trim()}`.trim()
+          : "Not provided"
+      }`,
       `Service Required: ${form.service}`,
       `Project Budget: ${form.budget}`,
       "",
@@ -125,7 +149,7 @@ export function ContactSection() {
   };
 
   const inputClasses =
-    "w-full rounded-xl border border-white/12 bg-[#080808] px-4 py-3 text-sm text-white placeholder:text-[#6E7689] focus:border-[#FF5A00] focus:outline-none transition-colors";
+    "w-full rounded-xl border border-white/12 bg-[#080808] px-4 py-3 text-sm text-white placeholder:text-[#6E7689] focus:border-[#FF5A00] focus:outline-none transition-colors [&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_#080808] [&:-webkit-autofill]:[-webkit-text-fill-color:#ffffff]";
 
   return (
     <section
@@ -152,7 +176,8 @@ export function ContactSection() {
               </h2>
               <p className="mt-4 text-base text-[#A1A8B8] leading-relaxed">
                 Share your goals, timeline, or technical challenge. We collaborate
-                with teams ready to ship resilient web, AI, and security systems.
+                with teams ready to ship resilient web and AI-powered digital
+                products.
               </p>
             </div>
 
@@ -358,17 +383,40 @@ export function ContactSection() {
                     >
                       Phone
                     </label>
-                    <input
-                      id="contact-phone"
-                      type="tel"
-                      value={form.phone}
-                      onChange={(e) =>
-                        setForm((p) => ({ ...p, phone: e.target.value }))
-                      }
-                      placeholder="+91 98XXX XXXXX"
-                      className={inputClasses}
-                      aria-invalid={Boolean(errors.phone)}
-                    />
+                    <div className="flex gap-2">
+                      <select
+                        aria-label="Country code"
+                        value={form.countryCode}
+                        onChange={(e) =>
+                          setForm((p) => ({
+                            ...p,
+                            countryCode: e.target.value,
+                          }))
+                        }
+                        className="w-[118px] shrink-0 rounded-xl border border-white/12 bg-[#080808] px-3 py-3 text-sm text-white focus:border-[#FF5A00] focus:outline-none transition-colors"
+                      >
+                        {COUNTRY_CODES.map((c) => (
+                          <option
+                            key={c.label}
+                            value={c.value}
+                            className="bg-[#080808]"
+                          >
+                            {c.label}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        value={form.phone}
+                        onChange={(e) =>
+                          setForm((p) => ({ ...p, phone: e.target.value }))
+                        }
+                        placeholder="98XXX XXXXX"
+                        className={inputClasses}
+                        aria-invalid={Boolean(errors.phone)}
+                      />
+                    </div>
                     {errors.phone && (
                       <p className="mt-1.5 text-xs text-[#FF5A00]">
                         {errors.phone}
