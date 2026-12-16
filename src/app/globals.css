@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #080808;
-  --bg-surface: #101522;
-  --bg-surface-elevated: #161d2f;
-  --accent-orange: #ff5a00;
-  --accent-pink: #ff2e7e;
-  --accent-purple: #7500ff;
+  --bg-primary: #07080c;
+  --bg-surface: #0e131f;
+  --bg-surface-elevated: #141b2d;
+  --accent-orange: #ff6200;
+  --accent-pink: #ff1a75;
+  --accent-purple: #6d00ff;
   --text-primary: #ffffff;
-  --text-secondary: #a1a8b8;
-  --text-muted: #6e7689;
+  --text-secondary: #a4acc0;
+  --text-muted: #6b7388;
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
 }
@@ -23,66 +23,68 @@
   --color-accent-pink: var(--accent-pink);
   --color-accent-purple: var(--accent-purple);
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-syne), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display-face), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #080808;
+  background-color: #07080c;
   color: #ffffff;
   overflow-x: hidden;
 }
 
 body {
-  background-color: #080808;
+  background-color: #07080c;
   color: #ffffff;
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: rgba(255, 90, 0, 0.35);
+  background: rgba(255, 98, 0, 0.35);
   color: #ffffff;
 }
 
 .font-display {
-  font-family: var(--font-syne), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-display-face), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
 }
 
 .text-idevx-gradient {
-  background: linear-gradient(125deg, #ff5a00 0%, #ff2e7e 52%, #7500ff 100%);
+  background: linear-gradient(125deg, #ff6200 0%, #ff1a75 50%, #6d00ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .bg-idevx-gradient {
-  background: linear-gradient(125deg, #ff5a00 0%, #ff2e7e 52%, #7500ff 100%);
+  background: linear-gradient(125deg, #ff6200 0%, #ff1a75 50%, #6d00ff 100%);
 }
 
 .editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
-/* Custom scrollbar */
+/* Custom scrollbar aligned to iDevX logo palette */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: #07080c;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1f273b;
+  background: linear-gradient(180deg, #ff6200, #6d00ff);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff5a00;
+  background: linear-gradient(180deg, #ff7a26, #8529ff);
 }
 
 @media (prefers-reduced-motion: reduce) {

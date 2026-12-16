@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { BRAND_CONFIG } from "@/config/brand";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -69,7 +69,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${jakarta.variable} ${jetbrains.variable} dark`}
+      className={`${spaceGrotesk.variable} ${jakarta.variable} ${jetbrains.variable} dark`}
     >
       <body className="min-h-screen flex flex-col bg-[#080808] text-white antialiased selection:bg-[#FF5A00]/30">
         <Providers>{children}</Providers>
