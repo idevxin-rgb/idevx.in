@@ -1,9 +1,9 @@
 import { BRAND_CONFIG } from "@/config/brand";
 
-export type NotificationStatus = "sent" | "failed" | "not_configured";
+export type NotificationStatus = "sent" | "failed" | "pending";
 
 export interface EnquiryDetails {
-  enquiryId: string;
+  inquiryId: string;
   submittedAt: string;
   name: string;
   email: string;
@@ -12,6 +12,7 @@ export interface EnquiryDetails {
   budget: string;
   preferredContact: string;
   description: string;
+  consent: boolean;
 }
 
 export interface NotificationResult {
@@ -38,41 +39,41 @@ export function buildOwnerHtmlEmail(data: EnquiryDetails): string {
   const safePreferred = escapeHtml(data.preferredContact);
   const safeDescription = escapeHtml(data.description).replace(/\n/g, "<br />");
   const safeDate = escapeHtml(data.submittedAt);
-  const safeId = escapeHtml(data.enquiryId);
+  const safeId = escapeHtml(data.inquiryId);
 
   return `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8" /><title>New Project Enquiry — iDevX</title></head>
-<body style="margin:0;padding:24px;background-color:#080808;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;margin:0 auto;background-color:#101522;border:1px solid rgba(255,255,255,0.12);border-radius:16px;overflow:hidden;">
+<head><meta charset="utf-8" /><title>New Project Inquiry Received — iDevX</title></head>
+<body style="margin:0;padding:24px;background-color:#F8FAFC;color:#0F172A;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;margin:0 auto;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
     <tr>
-      <td style="height:4px;background:linear-gradient(90deg,#FF5A00,#FF2E7E,#7500FF);"></td>
+      <td style="height:4px;background:linear-gradient(90deg,#FF6200,#FF1A75,#6D00FF);"></td>
     </tr>
     <tr>
       <td style="padding:28px 32px;">
-        <p style="margin:0 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#FF5A00;font-family:monospace;">iDevX · Project Notification</p>
-        <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#ffffff;">You Have Received a New Project Inquiry!</h1>
-        <p style="margin:0 0 24px;font-size:14px;color:#A1A8B8;">Enquiry ID: <strong style="color:#ffffff;">${safeId}</strong> &bull; ${safeDate}</p>
+        <p style="margin:0 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#FF6200;font-family:monospace;font-weight:700;">iDevX · Automated Project Notification</p>
+        <h1 style="margin:0 0 10px;font-size:24px;line-height:1.25;color:#0F172A;">You Have Received a New Project Inquiry!</h1>
+        <p style="margin:0 0 24px;font-size:14px;color:#475569;">Inquiry ID: <strong style="color:#0F172A;">${safeId}</strong> &bull; ${safeDate}</p>
 
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#080808;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px 20px;margin-bottom:20px;">
-          <tr><td style="padding:6px 0;font-size:13px;color:#A1A8B8;width:150px;">Customer Name</td><td style="padding:6px 0;font-size:14px;color:#ffffff;font-weight:600;">${safeName}</td></tr>
-          <tr><td style="padding:6px 0;font-size:13px;color:#A1A8B8;">Customer Email</td><td style="padding:6px 0;font-size:14px;"><a href="mailto:${safeEmail}" style="color:#FF5A00;text-decoration:none;">${safeEmail}</a></td></tr>
-          <tr><td style="padding:6px 0;font-size:13px;color:#A1A8B8;">Customer Phone</td><td style="padding:6px 0;font-size:14px;">${
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:18px 20px;margin-bottom:20px;">
+          <tr><td style="padding:6px 0;font-size:13px;color:#64748B;width:155px;">Customer Name</td><td style="padding:6px 0;font-size:14px;color:#0F172A;font-weight:600;">${safeName}</td></tr>
+          <tr><td style="padding:6px 0;font-size:13px;color:#64748B;">Customer Email</td><td style="padding:6px 0;font-size:14px;"><a href="mailto:${safeEmail}" style="color:#FF6200;text-decoration:none;font-weight:600;">${safeEmail}</a></td></tr>
+          <tr><td style="padding:6px 0;font-size:13px;color:#64748B;">Customer Phone</td><td style="padding:6px 0;font-size:14px;">${
             telHref
-              ? `<a href="${telHref}" style="color:#FF5A00;text-decoration:none;">${safePhone}</a>`
-              : `<span style="color:#A1A8B8;">${safePhone}</span>`
+              ? `<a href="${telHref}" style="color:#FF6200;text-decoration:none;font-weight:600;">${safePhone}</a>`
+              : `<span style="color:#475569;">${safePhone}</span>`
           }</td></tr>
-          <tr><td style="padding:6px 0;font-size:13px;color:#A1A8B8;">Requested Service</td><td style="padding:6px 0;font-size:14px;color:#ffffff;">${safeService}</td></tr>
-          <tr><td style="padding:6px 0;font-size:13px;color:#A1A8B8;">Project Budget</td><td style="padding:6px 0;font-size:14px;color:#ffffff;">${safeBudget}</td></tr>
-          <tr><td style="padding:6px 0;font-size:13px;color:#A1A8B8;">Preferred Contact</td><td style="padding:6px 0;font-size:14px;color:#ffffff;">${safePreferred}</td></tr>
+          <tr><td style="padding:6px 0;font-size:13px;color:#64748B;">Selected Service</td><td style="padding:6px 0;font-size:14px;color:#0F172A;">${safeService}</td></tr>
+          <tr><td style="padding:6px 0;font-size:13px;color:#64748B;">Project Budget</td><td style="padding:6px 0;font-size:14px;color:#0F172A;">${safeBudget}</td></tr>
+          <tr><td style="padding:6px 0;font-size:13px;color:#64748B;">Preferred Contact</td><td style="padding:6px 0;font-size:14px;color:#0F172A;">${safePreferred}</td></tr>
         </table>
 
-        <div style="background-color:#080808;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px 20px;">
-          <p style="margin:0 0 8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#A1A8B8;font-family:monospace;">Project Description</p>
-          <p style="margin:0;font-size:14px;line-height:1.6;color:#E5E7EB;">${safeDescription}</p>
+        <div style="background-color:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:18px 20px;">
+          <p style="margin:0 0 8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#64748B;font-family:monospace;">Project Description</p>
+          <p style="margin:0;font-size:14px;line-height:1.65;color:#1E293B;">${safeDescription}</p>
         </div>
 
-        <p style="margin:24px 0 0;font-size:12px;color:#6E7689;">Sent automatically from ${escapeHtml(BRAND_CONFIG.website)} &bull; ${escapeHtml(BRAND_CONFIG.tagline)}</p>
+        <p style="margin:24px 0 0;font-size:12px;color:#64748B;">Automated notification from ${escapeHtml(BRAND_CONFIG.website)} &bull; ${escapeHtml(BRAND_CONFIG.tagline)}</p>
       </td>
     </tr>
   </table>
@@ -82,24 +83,20 @@ export function buildOwnerHtmlEmail(data: EnquiryDetails): string {
 
 export function buildOwnerWhatsAppText(data: EnquiryDetails): string {
   return [
-    "NEW PROJECT ENQUIRY — iDevX",
-    "A new customer has submitted a project enquiry.",
-    "",
-    "CUSTOMER DETAILS",
+    "NEW PROJECT INQUIRY — iDevX",
+    "Customer Details:",
     `Name: ${data.name}`,
     `Email: ${data.email}`,
     `Phone: ${data.phone || "Not provided"}`,
-    "",
-    "PROJECT DETAILS",
+    "Project Details:",
     `Service: ${data.service}`,
     `Budget: ${data.budget}`,
+    `Preferred Contact: ${data.preferredContact}`,
     "Description:",
     data.description,
-    "",
-    `Preferred Contact: ${data.preferredContact}`,
-    `Enquiry ID: ${data.enquiryId}`,
-    `Submitted: ${data.submittedAt}`,
-    "",
+    `Inquiry ID: ${data.inquiryId}`,
+    `Submitted At: ${data.submittedAt}`,
+    "A new customer has submitted a project inquiry through the iDevX website.",
     "Please review and contact the customer.",
   ].join("\n");
 }
@@ -107,13 +104,16 @@ export function buildOwnerWhatsAppText(data: EnquiryDetails): string {
 export async function sendOwnerEmailNotification(
   data: EnquiryDetails
 ): Promise<NotificationResult> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const recipient = process.env.NOTIFICATION_EMAIL || BRAND_CONFIG.email;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const recipient =
+    process.env.NOTIFICATION_EMAIL?.trim() || BRAND_CONFIG.email;
+  const fromEmail =
+    process.env.RESEND_FROM_EMAIL?.trim() || "iDevX <onboarding@resend.dev>";
 
   if (!apiKey) {
     return {
-      status: "not_configured",
-      detail: "RESEND_API_KEY is not configured in environment variables.",
+      status: "pending",
+      detail: "RESEND_API_KEY is not configured in Vercel Environment Variables.",
     };
   }
 
@@ -125,27 +125,34 @@ export async function sendOwnerEmailNotification(
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM_EMAIL || "iDevX <onboarding@resend.dev>",
+        from: fromEmail,
         to: [recipient],
         reply_to: data.email,
-        subject: "NEW PROJECT ENQUIRY RECEIVED — iDevX",
+        subject: "New Project Inquiry Received — iDevX",
         html: buildOwnerHtmlEmail(data),
         text: buildOwnerWhatsAppText(data),
       }),
     });
 
     if (!res.ok) {
+      console.error("[iDevX] Email notification failed", {
+        inquiryId: data.inquiryId,
+        status: res.status,
+      });
       return {
         status: "failed",
-        detail: `Email provider returned HTTP ${res.status}.`,
+        detail: `Resend API rejected request (HTTP ${res.status}).`,
       };
     }
 
     return { status: "sent" };
   } catch {
+    console.error("[iDevX] Email notification network error", {
+      inquiryId: data.inquiryId,
+    });
     return {
       status: "failed",
-      detail: "Network error while contacting email provider.",
+      detail: "Network error while contacting Resend API.",
     };
   }
 }
@@ -153,130 +160,92 @@ export async function sendOwnerEmailNotification(
 export async function sendOwnerWhatsAppNotification(
   data: EnquiryDetails
 ): Promise<NotificationResult> {
-  // Optional Group Relay Webhook (e.g., Whapi.Cloud / UltraMsg / n8n bridge)
-  // because Meta's official WhatsApp Cloud API only supports 1-on-1 numbers, not groups.
-  const groupWebhookUrl = process.env.WHATSAPP_GROUP_WEBHOOK_URL?.trim();
-  const groupId = process.env.WHATSAPP_GROUP_ID?.trim();
-  if (groupWebhookUrl) {
-    try {
-      const res = await fetch(groupWebhookUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(process.env.WHATSAPP_GROUP_WEBHOOK_TOKEN
-            ? {
-                Authorization: `Bearer ${process.env.WHATSAPP_GROUP_WEBHOOK_TOKEN}`,
-              }
-            : {}),
-        },
-        body: JSON.stringify({
-          groupId: groupId || undefined,
-          groupInviteUrl: "https://chat.whatsapp.com/EJ9OkW2ihXN9UCvn3F97Cn",
-          message: buildOwnerWhatsAppText(data),
-          enquiry: data,
-        }),
-      });
-      if (res.ok) {
-        return { status: "sent" };
-      }
-      return {
-        status: "failed",
-        detail: `WhatsApp group webhook returned HTTP ${res.status}.`,
-      };
-    } catch {
-      return {
-        status: "failed",
-        detail: "Network error while contacting WhatsApp group webhook.",
-      };
-    }
-  }
-
-  const token = process.env.WHATSAPP_ACCESS_TOKEN;
-  const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
-  const ownerNumbersRaw =
-    process.env.WHATSAPP_OWNER_NUMBERS ||
+  const token = process.env.WHATSAPP_ACCESS_TOKEN?.trim();
+  const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
+  const apiVersion = process.env.WHATSAPP_API_VERSION?.trim() || "v21.0";
+  const ownerNumber = (
+    process.env.OWNER_WHATSAPP_NUMBER ||
     process.env.WHATSAPP_OWNER_NUMBER ||
-    "919597308730";
-  const ownerNumbers = ownerNumbersRaw
-    .split(",")
-    .map((n) => n.replace(/[^\d]/g, ""))
-    .filter(Boolean);
+    "919597308730"
+  ).replace(/[^\d]/g, "");
 
-  if (!token || !phoneNumberId || ownerNumbers.length === 0) {
+  if (!token || !phoneNumberId || !ownerNumber) {
     return {
-      status: "not_configured",
+      status: "pending",
       detail:
-        "WHATSAPP_ACCESS_TOKEN or WHATSAPP_PHONE_NUMBER_ID is not configured in environment variables.",
+        "WHATSAPP_ACCESS_TOKEN or WHATSAPP_PHONE_NUMBER_ID is not configured in Vercel Environment Variables.",
     };
   }
 
   const templateName = process.env.WHATSAPP_TEMPLATE_NAME?.trim();
   const templateLang = process.env.WHATSAPP_TEMPLATE_LANG?.trim() || "en";
 
-  try {
-    const results = await Promise.all(
-      ownerNumbers.map(async (ownerNumber) => {
-        const payload = templateName
-          ? {
-              messaging_product: "whatsapp",
-              to: ownerNumber,
-              type: "template",
-              template: {
-                name: templateName,
-                language: { code: templateLang },
-                components: [
-                  {
-                    type: "body",
-                    parameters: [
-                      { type: "text", text: data.name },
-                      { type: "text", text: data.email },
-                      { type: "text", text: data.phone || "Not provided" },
-                      { type: "text", text: data.service },
-                      { type: "text", text: data.budget },
-                      { type: "text", text: data.description.slice(0, 900) },
-                      { type: "text", text: data.preferredContact },
-                      { type: "text", text: data.enquiryId },
-                    ],
-                  },
-                ],
-              },
-            }
-          : {
-              messaging_product: "whatsapp",
-              recipient_type: "individual",
-              to: ownerNumber,
-              type: "text",
-              text: {
-                preview_url: false,
-                body: buildOwnerWhatsAppText(data),
-              },
-            };
-
-        const res = await fetch(
-          `https://graph.facebook.com/v21.0/${encodeURIComponent(phoneNumberId)}/messages`,
-          {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "application/json",
+  const payload = templateName
+    ? {
+        messaging_product: "whatsapp",
+        to: ownerNumber,
+        type: "template",
+        template: {
+          name: templateName,
+          language: { code: templateLang },
+          components: [
+            {
+              type: "body",
+              parameters: [
+                { type: "text", text: data.name },
+                { type: "text", text: data.email },
+                { type: "text", text: data.phone || "Not provided" },
+                { type: "text", text: data.service },
+                { type: "text", text: data.budget },
+                { type: "text", text: data.preferredContact },
+                { type: "text", text: data.description.slice(0, 900) },
+                { type: "text", text: data.inquiryId },
+                { type: "text", text: data.submittedAt },
+              ],
             },
-            body: JSON.stringify(payload),
-          }
-        );
-        return res.ok ? null : `HTTP ${res.status}`;
-      })
+          ],
+        },
+      }
+    : {
+        messaging_product: "whatsapp",
+        recipient_type: "individual",
+        to: ownerNumber,
+        type: "text",
+        text: {
+          preview_url: false,
+          body: buildOwnerWhatsAppText(data),
+        },
+      };
+
+  try {
+    const res = await fetch(
+      `https://graph.facebook.com/${encodeURIComponent(apiVersion)}/${encodeURIComponent(phoneNumberId)}/messages`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      }
     );
 
-    const failures = results.filter(Boolean);
-    if (failures.length === ownerNumbers.length) {
+    if (!res.ok) {
+      console.error("[iDevX] WhatsApp notification failed", {
+        inquiryId: data.inquiryId,
+        status: res.status,
+      });
       return {
         status: "failed",
-        detail: `WhatsApp Cloud API returned ${failures[0]}.`,
+        detail: `WhatsApp Cloud API rejected request (HTTP ${res.status}).`,
       };
     }
 
     return { status: "sent" };
   } catch {
+    console.error("[iDevX] WhatsApp notification network error", {
+      inquiryId: data.inquiryId,
+    });
     return {
       status: "failed",
       detail: "Network error while contacting WhatsApp Cloud API.",
