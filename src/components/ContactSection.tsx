@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useRef, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import {
   Mail,
@@ -11,6 +11,9 @@ import {
   Copy,
   Check,
   ExternalLink,
+  MessageCircle,
+  AlertTriangle,
+  Clock,
 } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
 import { MagneticButton } from "./MagneticButton";
@@ -22,10 +25,25 @@ interface FormState {
   phone: string;
   service: string;
   budget: string;
+  preferredContact: string;
   description: string;
+  companyWebsite: string;
 }
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
+
+type NotificationStatus = "sent" | "failed" | "not_configured";
+
+interface SubmissionResponse {
+  ok: boolean;
+  enquiryId?: string;
+  submittedAt?: string;
+  error?: string;
+  notifications?: {
+    email: { status: NotificationStatus; detail?: string };
+    whatsapp: { status: NotificationStatus; detail?: string };
+  };
+}
 
 const INITIAL_FORM: FormState = {
   name: "",
@@ -34,7 +52,9 @@ const INITIAL_FORM: FormState = {
   phone: "",
   service: "Full-Stack Development",
   budget: "To Be Discussed",
+  preferredContact: "Both",
   description: "",
+  companyWebsite: "",
 };
 
 const COUNTRY_CODES = [
@@ -65,13 +85,71 @@ const BUDGET_OPTIONS = [
   "$15,000+",
 ];
 
+const CONTACT_PREFERENCE_OPTIONS = ["Both", "Email", "WhatsApp"];
+
+function createIdempotencyKey() {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+    return crypto.randomUUID();
+  }
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function StatusPill({
+  label,
+  status,
+  detail,
+}: {
+  label: string;
+  status: NotificationStatus;
+  detail?: string;
+}) {
+  const styles: Record<NotificationStatus, string> = {
+    sent: "border-emerald-500/35 bg-emerald-500/10 text-emerald-300",
+    failed: "border-red-500/35 bg-red-500/10 text-red-300",
+    not_configured: "border-amber-500/35 bg-amber-500/10 text-amber-300",
+  };
+
+  const text: Record<NotificationStatus, string> = {
+    sent: "Sent",
+    failed: "Failed",
+    not_configured: "Pending (Not Configured)",
+  };
+
+  return (
+    <div
+      className={`rounded-xl border px-4 py-3 ${styles[status]}`}
+      title={detail}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-xs uppercase tracking-wider">
+          {label}
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
+          {status === "sent" ? (
+            <CheckCircle2 className="h-3.5 w-3.5" />
+          ) : status === "failed" ? (
+            <AlertTriangle className="h-3.5 w-3.5" />
+          ) : (
+            <Clock className="h-3.5 w-3.5" />
+          )}
+          {text[status]}
+        </span>
+      </div>
+      {detail && status !== "sent" && (
+        <p className="mt-1.5 text-[11px] opacity-85">{detail}</p>
+      )}
+    </div>
+  );
+}
+
 export function ContactSection() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [sentViaBackend, setSentViaBackend] = useState(false);
+  const [result, setResult] = useState<SubmissionResponse | null>(null);
   const [copied, setCopied] = useState(false);
+  const idempotencyRef = useRef<string>(createIdempotencyKey());
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
@@ -91,52 +169,76 @@ export function ContactSection() {
     return next;
   };
 
+  const formattedPhone = form.phone.trim()
+    ? `${form.countryCode.replace(" CA", "")} ${form.phone.trim()}`.trim()
+    : "";
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
+
+    setServerError(null);
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
-
-    const formattedPhone = form.phone.trim()
-      ? `${form.countryCode.replace(" CA", "")} ${form.phone.trim()}`.trim()
-      : "";
 
     setSubmitting(true);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, phone: formattedPhone }),
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          phone: formattedPhone,
+          service: form.service,
+          budget: form.budget,
+          preferredContact: form.preferredContact,
+          description: form.description,
+          companyWebsite: form.companyWebsite,
+          idempotencyKey: idempotencyRef.current,
+        }),
       });
-      setSentViaBackend(res.ok);
+      const data = (await res.json()) as SubmissionResponse;
+      if (!res.ok || !data.ok) {
+        setServerError(data.error || "Unable to submit inquiry right now.");
+      } else {
+        setResult(data);
+      }
     } catch {
-      setSentViaBackend(false);
+      setServerError(
+        "Network error while submitting. You can still send your inquiry manually below."
+      );
     } finally {
       setSubmitting(false);
-      setSubmitted(true);
     }
   };
 
   const buildInquiryText = () =>
     [
       `Project Inquiry — ${BRAND_CONFIG.name}`,
+      result?.enquiryId ? `Enquiry ID: ${result.enquiryId}` : "",
       `Name: ${form.name.trim()}`,
       `Email: ${form.email.trim()}`,
-      `Phone: ${
-        form.phone.trim()
-          ? `${form.countryCode.replace(" CA", "")} ${form.phone.trim()}`.trim()
-          : "Not provided"
-      }`,
+      `Phone: ${formattedPhone || "Not provided"}`,
       `Service Required: ${form.service}`,
       `Project Budget: ${form.budget}`,
+      `Preferred Contact: ${form.preferredContact}`,
       "",
       "Project Description:",
       form.description.trim(),
-    ].join("\n");
+    ]
+      .filter(Boolean)
+      .join("\n");
 
   const mailtoHref = `mailto:${BRAND_CONFIG.email}?subject=${encodeURIComponent(
     `[iDevX Inquiry] ${form.service} — ${form.name.trim()}`
   )}&body=${encodeURIComponent(buildInquiryText())}`;
+
+  const ownerWhatsAppDigits = BRAND_CONFIG.phone.replace(/[^\d]/g, "");
+  const whatsappHref = `https://wa.me/${ownerWhatsAppDigits}?text=${encodeURIComponent(
+    buildInquiryText()
+  )}`;
 
   const handleCopy = async () => {
     try {
@@ -150,6 +252,12 @@ export function ContactSection() {
 
   const inputClasses =
     "w-full rounded-xl border border-white/12 bg-[#080808] px-4 py-3 text-sm text-white placeholder:text-[#6E7689] focus:border-[#FF5A00] focus:outline-none transition-colors [&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_#080808] [&:-webkit-autofill]:[-webkit-text-fill-color:#ffffff]";
+
+  const emailStatus = result?.notifications?.email.status ?? "not_configured";
+  const whatsappStatus =
+    result?.notifications?.whatsapp.status ?? "not_configured";
+  const anyUnconfigured =
+    emailStatus === "not_configured" || whatsappStatus === "not_configured";
 
   return (
     <section
@@ -170,14 +278,14 @@ export function ContactSection() {
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#FF5A00]">
                 Start a Conversation
               </p>
-              <h2 className="mt-3 font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-white">
+              <h1 className="mt-3 font-display text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-white">
                 Have an Idea?{" "}
                 <span className="text-idevx-gradient">Let&apos;s Build It.</span>
-              </h2>
+              </h1>
               <p className="mt-4 text-base text-[#A1A8B8] leading-relaxed">
-                Share your goals, timeline, or technical challenge. We collaborate
-                with teams ready to ship resilient web and AI-powered digital
-                products.
+                Share your goals, timeline, or technical challenge. We
+                collaborate with teams ready to ship resilient web and
+                AI-powered digital products.
               </p>
             </div>
 
@@ -222,7 +330,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-wider text-[#6E7689]">
-                    Phone
+                    Phone / WhatsApp
                   </p>
                   <p className="text-sm sm:text-base font-medium text-white group-hover:text-[#FF5A00] transition-colors">
                     {BRAND_CONFIG.phone}
@@ -240,89 +348,121 @@ export function ContactSection() {
             transition={{ duration: 0.5, delay: 0.08 }}
             className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#101522] p-6 sm:p-9"
           >
-            {submitted ? (
-              <div className="space-y-6 py-4">
-                <div className="flex items-center gap-3 text-emerald-400">
-                  <CheckCircle2 className="h-7 w-7 shrink-0" />
-                  <h3 className="font-display text-2xl font-bold text-white">
-                    {sentViaBackend ? "Inquiry Sent" : "Inquiry Prepared"}
-                  </h3>
+            {result ? (
+              <div className="space-y-6 py-2">
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="h-7 w-7 shrink-0 text-emerald-400 mt-0.5" />
+                  <div>
+                    <h2 className="font-display text-2xl font-bold text-white">
+                      Your Project Inquiry Has Been Submitted!
+                    </h2>
+                    <p className="mt-1 font-mono text-xs text-[#A1A8B8]">
+                      Enquiry ID: <span className="text-white">{result.enquiryId}</span>{" "}
+                      &bull; {result.submittedAt}
+                    </p>
+                  </div>
                 </div>
-                <p className="text-sm sm:text-base text-[#A1A8B8] leading-relaxed">
-                  {sentViaBackend ? (
-                    <>
-                      Thank you! Your project inquiry has been delivered to{" "}
-                      <a
-                        href={`mailto:${BRAND_CONFIG.email}`}
-                        className="text-white underline decoration-[#FF5A00]"
-                      >
-                        {BRAND_CONFIG.email}
-                      </a>
-                      .
-                    </>
-                  ) : (
-                    <>
-                      Your project brief is validated and ready. Because no
-                      automated server email relay (
-                      <code className="text-white/80">RESEND_API_KEY</code>) is
-                      currently configured, click below to send your prepared
-                      inquiry directly via your email client to{" "}
-                      <a
-                        href={`mailto:${BRAND_CONFIG.email}`}
-                        className="text-white underline decoration-[#FF5A00]"
-                      >
-                        {BRAND_CONFIG.email}
-                      </a>
-                      , or copy the brief to your clipboard.
-                    </>
-                  )}
-                </p>
+
+                {/* Independent Owner Notification Statuses */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <StatusPill
+                    label="Email Notification"
+                    status={emailStatus}
+                    detail={result.notifications?.email.detail}
+                  />
+                  <StatusPill
+                    label="WhatsApp Notification"
+                    status={whatsappStatus}
+                    detail={result.notifications?.whatsapp.detail}
+                  />
+                </div>
+
+                {anyUnconfigured && (
+                  <p className="rounded-xl border border-amber-500/25 bg-amber-500/5 px-4 py-3 text-xs text-amber-200/90 leading-relaxed">
+                    Automatic owner notifications require configuring{" "}
+                    <code className="text-white">RESEND_API_KEY</code> and{" "}
+                    <code className="text-white">WHATSAPP_ACCESS_TOKEN</code> /{" "}
+                    <code className="text-white">WHATSAPP_PHONE_NUMBER_ID</code>{" "}
+                    in Vercel Environment Variables. You can also send your
+                    enquiry manually below:
+                  </p>
+                )}
 
                 <pre className="overflow-x-auto rounded-2xl border border-white/10 bg-[#080808] p-4 font-mono text-xs text-[#A1A8B8] whitespace-pre-wrap break-words">
                   {buildInquiryText()}
                 </pre>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={mailtoHref}
-                    className="inline-flex items-center gap-2 rounded-full bg-idevx-gradient px-6 py-3 text-sm font-semibold text-white"
-                  >
-                    <span>Send via Email App</span>
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
+                {/* Customer Manual Communication Options */}
+                <div className="space-y-2">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#6E7689]">
+                    Send Manually via Your App
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={mailtoHref}
+                      className="inline-flex items-center gap-2 rounded-full bg-idevx-gradient px-5 py-2.5 text-sm font-semibold text-white"
+                    >
+                      <span>Send via Email</span>
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
 
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#080808] px-5 py-3 text-sm font-medium text-white hover:border-[#FF5A00]/50 transition-colors"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-4 w-4 text-emerald-400" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-4 w-4" />
-                        <span>Copy Brief</span>
-                      </>
-                    )}
-                  </button>
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-5 py-2.5 text-sm font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>Send via WhatsApp</span>
+                    </a>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setForm(INITIAL_FORM);
-                    }}
-                    className="text-sm text-[#A1A8B8] hover:text-white px-3 py-2"
-                  >
-                    Edit Inquiry
-                  </button>
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#080808] px-4 py-2.5 text-sm font-medium text-white hover:border-[#FF5A00]/50 transition-colors"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-4 w-4 text-emerald-400" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-4 w-4" />
+                          <span>Copy Brief</span>
+                        </>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setResult(null);
+                        idempotencyRef.current = createIdempotencyKey();
+                      }}
+                      className="text-sm text-[#A1A8B8] hover:text-white px-3 py-2"
+                    >
+                      Edit Inquiry
+                    </button>
+                  </div>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                {/* Honeypot spam trap */}
+                <input
+                  type="text"
+                  name="companyWebsite"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={form.companyWebsite}
+                  onChange={(e) =>
+                    setForm((p) => ({ ...p, companyWebsite: e.target.value }))
+                  }
+                  className="hidden"
+                />
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label
@@ -448,27 +588,55 @@ export function ContactSection() {
                   </div>
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-budget"
-                    className="block text-xs font-mono uppercase tracking-wider text-[#A1A8B8] mb-2"
-                  >
-                    Project Budget
-                  </label>
-                  <select
-                    id="contact-budget"
-                    value={form.budget}
-                    onChange={(e) =>
-                      setForm((p) => ({ ...p, budget: e.target.value }))
-                    }
-                    className={inputClasses}
-                  >
-                    {BUDGET_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt} className="bg-[#080808]">
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      htmlFor="contact-budget"
+                      className="block text-xs font-mono uppercase tracking-wider text-[#A1A8B8] mb-2"
+                    >
+                      Project Budget
+                    </label>
+                    <select
+                      id="contact-budget"
+                      value={form.budget}
+                      onChange={(e) =>
+                        setForm((p) => ({ ...p, budget: e.target.value }))
+                      }
+                      className={inputClasses}
+                    >
+                      {BUDGET_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt} className="bg-[#080808]">
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-preference"
+                      className="block text-xs font-mono uppercase tracking-wider text-[#A1A8B8] mb-2"
+                    >
+                      Preferred Contact Method
+                    </label>
+                    <select
+                      id="contact-preference"
+                      value={form.preferredContact}
+                      onChange={(e) =>
+                        setForm((p) => ({
+                          ...p,
+                          preferredContact: e.target.value,
+                        }))
+                      }
+                      className={inputClasses}
+                    >
+                      {CONTACT_PREFERENCE_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt} className="bg-[#080808]">
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
                 <div>
@@ -495,6 +663,12 @@ export function ContactSection() {
                     </p>
                   )}
                 </div>
+
+                {serverError && (
+                  <p className="rounded-xl border border-red-500/35 bg-red-500/10 px-4 py-3 text-xs text-red-300">
+                    {serverError}
+                  </p>
+                )}
 
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <p className="text-xs text-[#6E7689]">
