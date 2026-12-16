@@ -8,9 +8,7 @@ import {
   PenTool,
   Code2,
   Rocket,
-  ArrowUpRight,
 } from "lucide-react";
-import { MagneticButton } from "./MagneticButton";
 
 const STAGES = [
   {
@@ -184,17 +182,6 @@ export function InteractiveProcessTimeline() {
           </div>
         </motion.div>
       </AnimatePresence>
-
-      {/* CTA */}
-      <div className="text-center pt-4">
-        <MagneticButton
-          href="/contact"
-          className="inline-flex items-center gap-2 rounded-full bg-idevx-gradient px-8 py-4 text-sm sm:text-base font-semibold text-white"
-        >
-          <span>Begin Stage 01 — Discover</span>
-          <ArrowUpRight className="h-4 w-4" />
-        </MagneticButton>
-      </div>
     </div>
   );
 }

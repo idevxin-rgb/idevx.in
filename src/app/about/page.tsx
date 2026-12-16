@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Compass, Target, Sparkles, Shield, Layers, Cpu } from "lucide-react";
+import { Compass, Target, Sparkles, Shield, Layers, Cpu } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
-import { MagneticButton } from "@/components/MagneticButton";
 
 export const metadata: Metadata = {
   title: "About iDevX",
@@ -171,17 +170,8 @@ export default function AboutPage() {
               We prioritize clean TypeScript contracts, accessible interfaces,
               predictable state management, and honest telemetry. Whether it is
               an institutional election portal, a print-delivery storefront, or
-              a Layer-2 network monitor, we build for dependability.
+              an AI-assisted planner, we build for dependability.
             </p>
-            <div className="pt-2">
-              <MagneticButton
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-idevx-gradient px-6 py-3 text-sm font-semibold text-white"
-              >
-                <span>Work With Us</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </MagneticButton>
-            </div>
           </div>
         </div>
       </div>
