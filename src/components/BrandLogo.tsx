@@ -3,20 +3,19 @@ import { BRAND_CONFIG } from "@/config/brand";
 
 interface BrandLogoProps {
   className?: string;
-  height?: number;
 }
 
-export function BrandLogo({ className = "", height = 56 }: BrandLogoProps) {
+export function BrandLogo({ className = "" }: BrandLogoProps) {
   return (
-    <span className={`inline-flex items-center select-none ${className}`}>
+    <span className={`inline-flex items-center select-none shrink-0 ${className}`}>
       <Image
         src={BRAND_CONFIG.logoSrc}
         alt={BRAND_CONFIG.logoAlt}
-        width={height}
-        height={height}
+        width={761}
+        height={520}
         priority
         unoptimized
-        className="h-12 w-12 sm:h-14 sm:w-14 object-contain mix-blend-multiply"
+        className="w-[60px] sm:w-[74px] h-auto object-contain"
       />
     </span>
   );

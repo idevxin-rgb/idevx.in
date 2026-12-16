@@ -123,10 +123,10 @@ export function HeroOrb3D() {
             <Image
               src={BRAND_CONFIG.logoSrc}
               alt={BRAND_CONFIG.logoAlt}
-              width={120}
-              height={120}
+              width={761}
+              height={520}
               unoptimized
-              className="h-24 w-24 sm:h-28 sm:w-28 object-contain mix-blend-multiply"
+              className="w-28 sm:w-36 h-auto object-contain"
             />
           </div>
           <div className="relative z-10 mt-3 flex items-center gap-2">

@@ -11,8 +11,8 @@ export const BRAND_CONFIG = {
   websiteUrl: "https://idevx.in",
   // Company contact number
   phone: "+91 9597308730",
-  // Official uploaded iDevX logo
-  logoSrc: "/brand/idevx-logo.jpg",
+  // Official transparent iDevX logo
+  logoSrc: "/brand/idevx-logo.png",
   logoAlt: "iDevX — Build. Innovate. Transform.",
   description:
     "iDevX is a digital technology agency crafting high-performance web applications and AI-powered digital products.",
