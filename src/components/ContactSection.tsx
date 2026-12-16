@@ -149,7 +149,7 @@ export function ContactSection() {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<SubmissionResponse | null>(null);
   const [copied, setCopied] = useState(false);
-  const idempotencyRef = useRef<string>(createIdempotencyKey());
+  const idempotencyRef = useRef<string>("");
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
@@ -181,6 +181,10 @@ export function ContactSection() {
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
+
+    if (!idempotencyRef.current) {
+      idempotencyRef.current = createIdempotencyKey();
+    }
 
     setSubmitting(true);
     try {
