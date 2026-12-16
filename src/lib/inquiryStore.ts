@@ -2,12 +2,21 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import type { EnquiryDetails, NotificationResult } from "./notifications";
 
+export interface DeliveryLogEntry {
+  timestamp: string;
+  channel: "email" | "whatsapp";
+  status: NotificationResult["status"];
+  detail?: string;
+  providerMessageId?: string;
+}
+
 export interface StoredInquiry {
   details: EnquiryDetails;
   notifications: {
     email: NotificationResult;
     whatsapp: NotificationResult;
   };
+  deliveryLogs: DeliveryLogEntry[];
   createdAtMs: number;
 }
 

@@ -162,6 +162,7 @@ export async function POST(req: Request) {
       email: { status: "pending" },
       whatsapp: { status: "pending" },
     },
+    deliveryLogs: [],
     createdAtMs: now,
   });
 
@@ -181,12 +182,29 @@ export async function POST(req: Request) {
       ? whatsappSettled.value
       : { status: "failed", detail: "Unexpected WhatsApp dispatch error." };
 
+  const logTime = new Date().toISOString();
   await saveInquiry({
     details,
     notifications: {
       email: emailResult,
       whatsapp: whatsappResult,
     },
+    deliveryLogs: [
+      {
+        timestamp: logTime,
+        channel: "email",
+        status: emailResult.status,
+        detail: emailResult.detail,
+        providerMessageId: emailResult.providerMessageId,
+      },
+      {
+        timestamp: logTime,
+        channel: "whatsapp",
+        status: whatsappResult.status,
+        detail: whatsappResult.detail,
+        providerMessageId: whatsappResult.providerMessageId,
+      },
+    ],
     createdAtMs: now,
   });
 

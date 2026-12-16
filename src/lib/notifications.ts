@@ -18,6 +18,7 @@ export interface EnquiryDetails {
 export interface NotificationResult {
   status: NotificationStatus;
   detail?: string;
+  providerMessageId?: string;
 }
 
 function escapeHtml(value: string): string {
@@ -83,21 +84,25 @@ export function buildOwnerHtmlEmail(data: EnquiryDetails): string {
 
 export function buildOwnerWhatsAppText(data: EnquiryDetails): string {
   return [
-    "NEW PROJECT INQUIRY — iDevX",
-    "Customer Details:",
+    "🚀 NEW PROJECT INQUIRY — iDevX",
+    "A new customer has submitted a project request!",
+    "",
+    "CUSTOMER DETAILS",
     `Name: ${data.name}`,
     `Email: ${data.email}`,
     `Phone: ${data.phone || "Not provided"}`,
-    "Project Details:",
+    "",
+    "PROJECT DETAILS",
     `Service: ${data.service}`,
     `Budget: ${data.budget}`,
-    `Preferred Contact: ${data.preferredContact}`,
-    "Description:",
+    `Contact Preference: ${data.preferredContact}`,
+    "",
+    "PROJECT DESCRIPTION:",
     data.description,
-    `Inquiry ID: ${data.inquiryId}`,
-    `Submitted At: ${data.submittedAt}`,
-    "A new customer has submitted a project inquiry through the iDevX website.",
-    "Please review and contact the customer.",
+    "",
+    `INQUIRY ID: ${data.inquiryId}`,
+    "Please contact the customer regarding the project.",
+    "— iDevX Notification System",
   ].join("\n");
 }
 
@@ -128,7 +133,7 @@ export async function sendOwnerEmailNotification(
         from: fromEmail,
         to: [recipient],
         reply_to: data.email,
-        subject: "New Project Inquiry Received — iDevX",
+        subject: "New Project Inquiry — iDevX",
         html: buildOwnerHtmlEmail(data),
         text: buildOwnerWhatsAppText(data),
       }),
@@ -145,7 +150,8 @@ export async function sendOwnerEmailNotification(
       };
     }
 
-    return { status: "sent" };
+    const resData = (await res.json().catch(() => ({}))) as { id?: string };
+    return { status: "sent", providerMessageId: resData.id };
   } catch {
     console.error("[iDevX] Email notification network error", {
       inquiryId: data.inquiryId,
@@ -164,6 +170,7 @@ export async function sendOwnerWhatsAppNotification(
   const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
   const apiVersion = process.env.WHATSAPP_API_VERSION?.trim() || "v21.0";
   const ownerNumber = (
+    process.env.WHATSAPP_ADMIN_TO ||
     process.env.OWNER_WHATSAPP_NUMBER ||
     process.env.WHATSAPP_OWNER_NUMBER ||
     "919597308730"
@@ -173,7 +180,7 @@ export async function sendOwnerWhatsAppNotification(
     return {
       status: "pending",
       detail:
-        "WHATSAPP_ACCESS_TOKEN or WHATSAPP_PHONE_NUMBER_ID is not configured in Vercel Environment Variables.",
+        "WHATSAPP_ACCESS_TOKEN, WHATSAPP_PHONE_NUMBER_ID, or WHATSAPP_ADMIN_TO is not configured in Vercel Environment Variables.",
     };
   }
 
@@ -231,17 +238,30 @@ export async function sendOwnerWhatsAppNotification(
     );
 
     if (!res.ok) {
+      const errBody = (await res.json().catch(() => ({}))) as {
+        error?: { message?: string; code?: number };
+      };
+      const metaMsg = errBody.error?.message;
       console.error("[iDevX] WhatsApp notification failed", {
         inquiryId: data.inquiryId,
         status: res.status,
+        code: errBody.error?.code,
       });
       return {
         status: "failed",
-        detail: `WhatsApp Cloud API rejected request (HTTP ${res.status}).`,
+        detail: metaMsg
+          ? `WhatsApp Cloud API (HTTP ${res.status}): ${metaMsg}`
+          : `WhatsApp Cloud API rejected request (HTTP ${res.status}).`,
       };
     }
 
-    return { status: "sent" };
+    const okBody = (await res.json().catch(() => ({}))) as {
+      messages?: Array<{ id?: string }>;
+    };
+    return {
+      status: "sent",
+      providerMessageId: okBody.messages?.[0]?.id,
+    };
   } catch {
     console.error("[iDevX] WhatsApp notification network error", {
       inquiryId: data.inquiryId,

@@ -55,10 +55,32 @@ export async function POST(req: Request) {
     whatsappPromise,
   ]);
 
+  const retryTime = new Date().toISOString();
+  const nextLogs = [...(record.deliveryLogs ?? [])];
+  if (record.notifications.email.status !== "sent") {
+    nextLogs.push({
+      timestamp: retryTime,
+      channel: "email",
+      status: emailResult.status,
+      detail: emailResult.detail,
+      providerMessageId: emailResult.providerMessageId,
+    });
+  }
+  if (record.notifications.whatsapp.status !== "sent") {
+    nextLogs.push({
+      timestamp: retryTime,
+      channel: "whatsapp",
+      status: whatsappResult.status,
+      detail: whatsappResult.detail,
+      providerMessageId: whatsappResult.providerMessageId,
+    });
+  }
+
   record.notifications = {
     email: emailResult,
     whatsapp: whatsappResult,
   };
+  record.deliveryLogs = nextLogs;
   await saveInquiry(record);
 
   return NextResponse.json({

@@ -380,8 +380,10 @@ export function ContactSection() {
                     , and{" "}
                     <code className="font-semibold">
                       WHATSAPP_PHONE_NUMBER_ID
-                    </code>{" "}
-                    in Vercel Environment Variables.
+                    </code>
+                    , and{" "}
+                    <code className="font-semibold">WHATSAPP_ADMIN_TO</code> in
+                    Vercel Environment Variables.
                   </p>
                 )}
 
