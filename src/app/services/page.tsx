@@ -21,8 +21,8 @@ const SERVICE_TIERS = [
     title: "Full-Stack Development",
     href: "/services/full-stack-development",
     icon: Code2,
-    accentFrom: "#FF5A00",
-    accentTo: "#FF2E7E",
+    accentFrom: "#FF6200",
+    accentTo: "#FF1A75",
     intro:
       "Resilient, high-performance web platforms, storefronts, and internal systems engineered for real-world scale and clarity.",
     description:
@@ -35,7 +35,14 @@ const SERVICE_TIERS = [
       "Database Architecture",
       "API Development",
     ],
-    techStack: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "PostgreSQL"],
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Tailwind CSS",
+      "PostgreSQL",
+    ],
     illustrationLabel: "Full-Stack Architecture · Client → API → Relational DB",
   },
   {
@@ -43,8 +50,8 @@ const SERVICE_TIERS = [
     title: "AI & Digital Solutions",
     href: "/services/ai-solutions",
     icon: Sparkles,
-    accentFrom: "#FF5A00",
-    accentTo: "#7500FF",
+    accentFrom: "#FF6200",
+    accentTo: "#6D00FF",
     intro:
       "Applied artificial intelligence, intelligent automation, and bespoke digital tools built around human-friendly workflows.",
     description:
@@ -62,18 +69,20 @@ const SERVICE_TIERS = [
 
 export default function ServicesPage() {
   return (
-    <div className="pt-28 pb-24 sm:pt-36 sm:pb-32 editorial-grid">
+    <div className="pt-28 pb-24 sm:pt-36 sm:pb-32 editorial-grid bg-[#F8FAFC]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header */}
         <div className="max-w-3xl space-y-5 mb-16">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#FF5A00]">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#FF6200] font-semibold">
             Services
           </p>
-          <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.06] text-white">
+          <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.06] text-[#0F172A]">
             Two Core Disciplines.{" "}
-            <span className="text-idevx-gradient">One Engineering Standard.</span>
+            <span className="text-idevx-gradient">
+              One Engineering Standard.
+            </span>
           </h1>
-          <p className="text-base sm:text-lg text-[#A1A8B8] leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             Every iDevX engagement combines clean software architecture and
             expressive user experience. Select a discipline below to inspect
             capabilities, architecture, and related builds.
@@ -87,11 +96,11 @@ export default function ServicesPage() {
             return (
               <article
                 key={tier.index}
-                className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#101522] p-7 sm:p-10"
+                className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 sm:p-10 shadow-xs"
               >
                 <div
                   aria-hidden="true"
-                  className="absolute top-0 inset-x-0 h-[3px]"
+                  className="absolute top-0 inset-x-0 h-[4px]"
                   style={{
                     background: `linear-gradient(90deg, ${tier.accentFrom}, ${tier.accentTo})`,
                   }}
@@ -100,33 +109,33 @@ export default function ServicesPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                   <div className="lg:col-span-7 space-y-5">
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-sm font-bold text-[#FF5A00]">
+                      <span className="font-mono text-sm font-bold text-[#FF6200]">
                         /{tier.index}
                       </span>
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#080808] text-white">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-orange-200 bg-orange-50 text-[#FF6200]">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A]">
                         {tier.title}
                       </h2>
                     </div>
 
-                    <p className="text-base font-medium text-white/90">
+                    <p className="text-base font-medium text-slate-800">
                       {tier.intro}
                     </p>
-                    <p className="text-sm sm:text-base text-[#A1A8B8] leading-relaxed">
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                       {tier.description}
                     </p>
 
                     <div className="pt-2">
-                      <p className="font-mono text-xs uppercase tracking-wider text-[#6E7689] mb-3">
+                      <p className="font-mono text-xs uppercase tracking-wider text-slate-400 mb-3">
                         Technology Stack
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {tier.techStack.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-full border border-white/10 bg-[#080808] px-3.5 py-1 font-mono text-xs text-[#A1A8B8]"
+                            className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 font-mono text-xs text-slate-700"
                           >
                             {tech}
                           </span>
@@ -137,7 +146,7 @@ export default function ServicesPage() {
                     <div className="pt-3">
                       <Link
                         href={tier.href}
-                        className="inline-flex items-center gap-2 rounded-full bg-idevx-gradient px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(255,90,0,0.22)] hover:shadow-[0_10px_30px_rgba(117,0,255,0.35)] transition-shadow"
+                        className="inline-flex items-center gap-2 rounded-full bg-idevx-gradient px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(255,98,0,0.22)] hover:shadow-[0_10px_30px_rgba(109,0,255,0.35)] transition-shadow"
                       >
                         <span>Learn More</span>
                         <ArrowRight className="h-4 w-4" />
@@ -147,7 +156,7 @@ export default function ServicesPage() {
 
                   {/* Right Column: Visual Illustration + Feature Checklist */}
                   <div className="lg:col-span-5 space-y-5">
-                    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#080808] p-5">
+                    <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5">
                       <div
                         aria-hidden="true"
                         className="absolute inset-0 opacity-20"
@@ -155,11 +164,11 @@ export default function ServicesPage() {
                           background: `radial-gradient(circle at 20% 20%, ${tier.accentFrom}, transparent 60%), radial-gradient(circle at 85% 80%, ${tier.accentTo}, transparent 55%)`,
                         }}
                       />
-                      <p className="relative z-10 font-mono text-[11px] uppercase tracking-wider text-[#A1A8B8]">
+                      <p className="relative z-10 font-mono text-[11px] uppercase tracking-wider text-slate-600 font-medium">
                         {tier.illustrationLabel}
                       </p>
                       <div className="relative z-10 mt-4 grid grid-cols-3 gap-2">
-                        <div className="h-2 rounded-full bg-white/15" />
+                        <div className="h-2 rounded-full bg-slate-200" />
                         <div
                           className="h-2 rounded-full"
                           style={{ background: tier.accentFrom }}
@@ -171,13 +180,13 @@ export default function ServicesPage() {
                       </div>
                     </div>
 
-                    <ul className="space-y-2.5 rounded-2xl border border-white/8 bg-[#080808]/65 p-5">
+                    <ul className="space-y-2.5 rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
                       {tier.features.map((feat) => (
                         <li
                           key={feat}
-                          className="flex items-center gap-3 text-sm text-white/90"
+                          className="flex items-center gap-3 text-sm text-slate-800"
                         >
-                          <Check className="h-4 w-4 shrink-0 text-[#FF5A00]" />
+                          <Check className="h-4 w-4 shrink-0 text-[#FF6200]" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -190,14 +199,14 @@ export default function ServicesPage() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-16 rounded-3xl border border-white/10 bg-[#101522] p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="mt-16 rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A]">
               Need a tailored architecture?
             </h2>
-            <p className="text-sm sm:text-base text-[#A1A8B8]">
-              Combine full-stack engineering, AI workflows, and security visibility
-              in one unified build.
+            <p className="text-sm sm:text-base text-slate-600">
+              Combine full-stack engineering and AI workflows in one unified
+              build.
             </p>
           </div>
           <MagneticButton

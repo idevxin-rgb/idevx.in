@@ -24,25 +24,25 @@ export function Footer() {
   const featuredProjects = PROJECTS.slice(0, 5);
 
   return (
-    <footer className="border-t border-white/10 bg-[#080808] pt-16 pb-10">
+    <footer className="border-t border-slate-200 bg-white pt-16 pb-10">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200">
           {/* Brand Summary */}
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-block">
               <BrandLogo />
             </Link>
-            <p className="max-w-sm text-sm text-[#A1A8B8] leading-relaxed">
+            <p className="max-w-sm text-sm text-slate-600 leading-relaxed">
               {BRAND_CONFIG.description}
             </p>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5A00]">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF6200] font-semibold">
               {BRAND_CONFIG.tagline}
             </p>
           </div>
 
           {/* Quick Navigation */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-[#6E7689]">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-slate-400">
               Navigation
             </h3>
             <ul className="space-y-2.5">
@@ -50,7 +50,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[#A1A8B8] hover:text-white transition-colors"
+                    className="text-sm text-slate-600 hover:text-[#FF6200] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -61,7 +61,7 @@ export function Footer() {
 
           {/* Services */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-[#6E7689]">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-slate-400">
               Services
             </h3>
             <ul className="space-y-2.5">
@@ -69,7 +69,7 @@ export function Footer() {
                 <li key={service.href}>
                   <Link
                     href={service.href}
-                    className="text-sm text-[#A1A8B8] hover:text-white transition-colors"
+                    className="text-sm text-slate-600 hover:text-[#FF6200] transition-colors"
                   >
                     {service.label}
                   </Link>
@@ -80,7 +80,7 @@ export function Footer() {
 
           {/* Projects */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-[#6E7689]">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-slate-400">
               Projects
             </h3>
             <ul className="space-y-2.5">
@@ -88,7 +88,7 @@ export function Footer() {
                 <li key={project.id}>
                   <Link
                     href={`/projects/${project.id}`}
-                    className="text-sm text-[#A1A8B8] hover:text-white transition-colors"
+                    className="text-sm text-slate-600 hover:text-[#FF6200] transition-colors"
                   >
                     {project.title}
                   </Link>
@@ -99,14 +99,14 @@ export function Footer() {
 
           {/* Contact */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-[#6E7689]">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-slate-400">
               Contact
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#A1A8B8]">
+            <ul className="space-y-2.5 text-sm text-slate-600">
               <li>
                 <a
                   href={`mailto:${BRAND_CONFIG.email}`}
-                  className="hover:text-white transition-colors break-all"
+                  className="hover:text-[#FF6200] transition-colors break-all"
                 >
                   {BRAND_CONFIG.email}
                 </a>
@@ -114,7 +114,7 @@ export function Footer() {
               <li>
                 <a
                   href={`tel:${BRAND_CONFIG.phone.replace(/\s+/g, "")}`}
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#FF6200] transition-colors"
                 >
                   {BRAND_CONFIG.phone}
                 </a>
@@ -128,7 +128,7 @@ export function Footer() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-mono uppercase tracking-wider text-white/80 hover:text-[#FF5A00]"
+                      className="text-xs font-mono uppercase tracking-wider text-slate-700 hover:text-[#FF6200]"
                     >
                       {social.label}
                     </a>
@@ -139,7 +139,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E7689]">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>&copy; 2026 {BRAND_CONFIG.name}. All rights reserved.</p>
           <p className="font-mono">{BRAND_CONFIG.tagline}</p>
         </div>

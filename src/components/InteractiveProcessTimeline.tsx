@@ -17,13 +17,13 @@ const STAGES = [
     icon: Search,
     summary: "Understand the client's business and requirements.",
     explanation:
-      "We map your operational goals, user roles, technical constraints, and security posture before writing a single line of code.",
+      "We map your operational goals, user roles, technical constraints, and product scope before writing a single line of code.",
     deliverables: [
       "Stakeholder & user workflow audit",
       "Technical requirements & risk brief",
       "Success criteria & scope alignment",
     ],
-    accent: "#FF5A00",
+    accent: "#FF6200",
   },
   {
     step: "02",
@@ -37,7 +37,7 @@ const STAGES = [
       "Technology stack & API blueprint",
       "Delivery roadmap & sprint plan",
     ],
-    accent: "#FF2E7E",
+    accent: "#FF1A75",
   },
   {
     step: "03",
@@ -51,7 +51,7 @@ const STAGES = [
       "Responsive desktop & mobile layouts",
       "Interactive navigation & UI states",
     ],
-    accent: "#7500FF",
+    accent: "#6D00FF",
   },
   {
     step: "04",
@@ -62,10 +62,10 @@ const STAGES = [
       "We engineer clean, modular TypeScript frontends, hardened APIs, database policies, and real-time telemetry with strict code quality.",
     deliverables: [
       "Full-stack frontend & backend code",
-      "Authentication, validation & security checks",
+      "Authentication, validation & quality checks",
       "Performance & accessibility optimization",
     ],
-    accent: "#FF5A00",
+    accent: "#FF6200",
   },
   {
     step: "05",
@@ -79,7 +79,7 @@ const STAGES = [
       "Cloud deployment & domain setup",
       "Repository handover & launch support",
     ],
-    accent: "#7500FF",
+    accent: "#6D00FF",
   },
 ];
 
@@ -101,18 +101,18 @@ export function InteractiveProcessTimeline() {
               onClick={() => setActiveIndex(idx)}
               className={`group rounded-2xl border p-4 text-left transition-all ${
                 active
-                  ? "border-[#FF5A00]/60 bg-[#101522] shadow-[0_0_24px_rgba(255,90,0,0.16)]"
-                  : "border-white/10 bg-[#101522]/50 hover:border-white/25"
+                  ? "border-[#FF6200]/60 bg-white shadow-[0_8px_24px_rgba(255,98,0,0.12)]"
+                  : "border-slate-200 bg-white/70 hover:border-slate-300"
               }`}
             >
               <span
                 className={`font-mono text-lg font-bold ${
-                  active ? "text-idevx-gradient" : "text-[#6E7689]"
+                  active ? "text-idevx-gradient" : "text-slate-400"
                 }`}
               >
                 {stage.step}
               </span>
-              <p className="mt-1 font-display text-base font-bold text-white">
+              <p className="mt-1 font-display text-base font-bold text-[#0F172A]">
                 {stage.title}
               </p>
             </button>
@@ -128,29 +128,29 @@ export function InteractiveProcessTimeline() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.25 }}
-          className="rounded-3xl border border-white/10 bg-[#101522] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+          className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
         >
           <div className="lg:col-span-7 space-y-5">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-sm font-bold text-[#FF5A00]">
+              <span className="font-mono text-sm font-bold text-[#FF6200]">
                 STAGE {current.step}
               </span>
-              <span className="text-white/20">•</span>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#A1A8B8]">
+              <span className="text-slate-300">•</span>
+              <span className="font-mono text-xs uppercase tracking-widest text-slate-500">
                 {current.summary}
               </span>
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-white">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#0F172A]">
               {current.title}
             </h2>
-            <p className="text-base text-[#A1A8B8] leading-relaxed">
+            <p className="text-base text-slate-600 leading-relaxed">
               {current.explanation}
             </p>
             <ul className="space-y-2.5 pt-2">
               {current.deliverables.map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-3 text-sm text-white/90"
+                  className="flex items-center gap-3 text-sm text-slate-800"
                 >
                   <span
                     className="h-2 w-2 rounded-full"
@@ -164,18 +164,18 @@ export function InteractiveProcessTimeline() {
 
           {/* Workflow Visual Illustration */}
           <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#080808] p-8 flex flex-col items-center justify-center min-h-[240px] editorial-grid">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC] p-8 flex flex-col items-center justify-center min-h-[240px] editorial-grid">
               <div
                 aria-hidden="true"
-                className="absolute inset-0 opacity-25"
+                className="absolute inset-0 opacity-20"
                 style={{
                   background: `radial-gradient(circle at 50% 50%, ${current.accent}, transparent 65%)`,
                 }}
               />
-              <div className="relative z-10 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/15 bg-[#101522] text-white shadow-xl">
-                <ActiveIcon className="h-9 w-9 text-[#FF5A00]" />
+              <div className="relative z-10 flex h-20 w-20 items-center justify-center rounded-2xl border border-slate-200 bg-white text-[#FF6200] shadow-md">
+                <ActiveIcon className="h-9 w-9" />
               </div>
-              <p className="relative z-10 mt-5 font-mono text-xs uppercase tracking-[0.2em] text-[#A1A8B8]">
+              <p className="relative z-10 mt-5 font-mono text-xs uppercase tracking-[0.2em] text-slate-600 font-semibold">
                 {current.step} — {current.title}
               </p>
             </div>

@@ -37,8 +37,8 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#080808]/92 backdrop-blur-md border-b border-white/8 py-3.5"
-          : "bg-[#080808]/60 backdrop-blur-sm py-4 sm:py-5"
+          ? "bg-white/90 backdrop-blur-md border-b border-slate-200/80 py-3 shadow-xs"
+          : "bg-white/75 backdrop-blur-sm border-b border-slate-200/40 py-4"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -46,7 +46,7 @@ export function Navbar() {
           href="/"
           aria-label="iDevX Home"
           onClick={() => setMobileOpen(false)}
-          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A00] rounded-lg"
+          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6200] rounded-lg"
         >
           <BrandLogo />
         </Link>
@@ -64,8 +64,8 @@ export function Navbar() {
                 aria-current={active ? "page" : undefined}
                 className={`text-sm font-medium transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-idevx-gradient after:transition-all after:duration-300 ${
                   active
-                    ? "text-white after:w-full"
-                    : "text-[#A1A8B8] hover:text-white after:w-0 hover:after:w-full"
+                    ? "text-[#0F172A] font-semibold after:w-full"
+                    : "text-slate-600 hover:text-[#0F172A] after:w-0 hover:after:w-full"
                 }`}
               >
                 {item.label}
@@ -77,7 +77,7 @@ export function Navbar() {
         <div className="hidden lg:block">
           <MagneticButton
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-idevx-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(255,90,0,0.22)] hover:shadow-[0_0_32px_rgba(117,0,255,0.35)] transition-shadow"
+            className="inline-flex items-center gap-2 rounded-full bg-idevx-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(255,98,0,0.25)] hover:shadow-[0_8px_28px_rgba(109,0,255,0.32)] transition-shadow"
           >
             <span>Let&apos;s Talk</span>
             <ArrowUpRight className="h-4 w-4" />
@@ -89,7 +89,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
-          className="lg:hidden inline-flex items-center justify-center rounded-lg border border-white/12 bg-[#101522] p-2.5 text-white hover:border-[#FF5A00]/60 transition-colors"
+          className="lg:hidden inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2.5 text-[#0F172A] hover:border-[#FF6200]/60 transition-colors"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -97,7 +97,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-white/8 bg-[#080808]/98 backdrop-blur-lg px-5 py-6">
+        <div className="lg:hidden border-t border-slate-200 bg-white/98 backdrop-blur-lg px-5 py-6 shadow-lg">
           <nav
             aria-label="Mobile Navigation"
             className="flex flex-col space-y-3"
@@ -112,8 +112,8 @@ export function Navbar() {
                   aria-current={active ? "page" : undefined}
                   className={`text-base font-medium transition-colors py-1.5 ${
                     active
-                      ? "text-white font-semibold"
-                      : "text-[#A1A8B8] hover:text-white"
+                      ? "text-[#0F172A] font-semibold"
+                      : "text-slate-600 hover:text-[#0F172A]"
                   }`}
                 >
                   {item.label}

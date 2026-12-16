@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080808",
+  themeColor: "#F8FAFC",
   width: "device-width",
   initialScale: 1,
 };
@@ -69,9 +69,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${jakarta.variable} ${jetbrains.variable} dark`}
+      className={`${spaceGrotesk.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#080808] text-white antialiased selection:bg-[#FF5A00]/30">
+      <body className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#FF6200]/20">
         <Providers>{children}</Providers>
       </body>
     </html>

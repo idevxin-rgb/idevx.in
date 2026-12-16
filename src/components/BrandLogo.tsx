@@ -6,11 +6,9 @@ interface BrandLogoProps {
   height?: number;
 }
 
-export function BrandLogo({ className = "", height = 40 }: BrandLogoProps) {
+export function BrandLogo({ className = "", height = 42 }: BrandLogoProps) {
   return (
-    <span
-      className={`inline-flex items-center justify-center rounded-xl bg-white px-2.5 py-1 shadow-sm select-none ${className}`}
-    >
+    <span className={`inline-flex items-center select-none ${className}`}>
       <Image
         src={BRAND_CONFIG.logoSrc}
         alt={BRAND_CONFIG.logoAlt}
@@ -18,7 +16,7 @@ export function BrandLogo({ className = "", height = 40 }: BrandLogoProps) {
         height={height}
         priority
         unoptimized
-        className="h-8 w-8 sm:h-9 sm:w-9 object-contain"
+        className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl object-contain"
       />
     </span>
   );

@@ -60,13 +60,13 @@ export function CustomCursor() {
           width: hovering ? 48 : 32,
           height: hovering ? 48 : 32,
           borderColor: hovering
-            ? "rgba(255, 90, 0, 0.85)"
-            : "rgba(255, 255, 255, 0.3)",
+            ? "rgba(255, 98, 0, 0.9)"
+            : "rgba(15, 23, 42, 0.3)",
           backgroundColor: hovering
-            ? "rgba(255, 90, 0, 0.08)"
+            ? "rgba(255, 98, 0, 0.1)"
             : "transparent",
           boxShadow: hovering
-            ? "0 0 24px rgba(117, 0, 255, 0.25)"
+            ? "0 0 24px rgba(109, 0, 255, 0.2)"
             : "none",
         }}
       />
