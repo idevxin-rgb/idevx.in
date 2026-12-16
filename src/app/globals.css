@@ -87,6 +87,15 @@ body {
   background: linear-gradient(180deg, #ff7a26, #8529ff);
 }
 
+/* Snake-only cursor mode on desktop fine pointers */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html,
+  body,
+  body * {
+    cursor: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
