@@ -119,14 +119,14 @@ export function HeroOrb3D() {
             aria-hidden="true"
             className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#FF6200]/8 via-transparent to-[#6D00FF]/10 pointer-events-none"
           />
-          <div className="relative z-10 rounded-2xl bg-white p-2">
+          <div className="relative z-10 p-1">
             <Image
               src={BRAND_CONFIG.logoSrc}
               alt={BRAND_CONFIG.logoAlt}
-              width={72}
-              height={72}
+              width={120}
+              height={120}
               unoptimized
-              className="h-14 w-14 sm:h-16 sm:w-16 object-contain"
+              className="h-24 w-24 sm:h-28 sm:w-28 object-contain mix-blend-multiply"
             />
           </div>
           <div className="relative z-10 mt-3 flex items-center gap-2">

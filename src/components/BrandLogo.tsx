@@ -6,7 +6,7 @@ interface BrandLogoProps {
   height?: number;
 }
 
-export function BrandLogo({ className = "", height = 42 }: BrandLogoProps) {
+export function BrandLogo({ className = "", height = 56 }: BrandLogoProps) {
   return (
     <span className={`inline-flex items-center select-none ${className}`}>
       <Image
@@ -16,7 +16,7 @@ export function BrandLogo({ className = "", height = 42 }: BrandLogoProps) {
         height={height}
         priority
         unoptimized
-        className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl object-contain"
+        className="h-12 w-12 sm:h-14 sm:w-14 object-contain mix-blend-multiply"
       />
     </span>
   );
