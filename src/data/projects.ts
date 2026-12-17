@@ -61,6 +61,7 @@ export const PROJECTS: ProjectItem[] = [
     accentSecondary: "#FF2E7E",
     screenshotPlaceholderLabel:
       "Editable Screenshot Placeholder — ACET eVote Ballot & OTP Flow",
+    liveUrl: "https://evote-acet.vercel.app",
   },
   {
     id: "printxpress",
@@ -95,6 +96,7 @@ export const PROJECTS: ProjectItem[] = [
     accentSecondary: "#7500FF",
     screenshotPlaceholderLabel:
       "Editable Screenshot Placeholder — PrintXpress Ordering & Telemetry UI",
+    liveUrl: "https://www.theprintxpress.in/",
   },
   {
     id: "acet-camri",
